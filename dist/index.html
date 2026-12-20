@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Evals in Plain English — AI Benchmark Decoder &amp; Use-Case Playbook</title>
-  <meta name="description" content="Plain-English decoder for 58 AI benchmarks across 15 categories, 24 real-world use cases, and Dec 2026 model placements.">
+  <meta name="description" content="Plain-English decoder for 58 AI benchmarks across 15 categories, 24 real-world use cases, and 22 Dec 2026 model placements.">
+  <link rel="canonical" href="https://elyager.com/evals/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f172a'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='sans-serif' fill='%2334d399'>E</text></svg>">
   <style>
     :root {
@@ -199,7 +200,7 @@
 
   <footer>
     <div class="container">
-      Built from validated YAML in <code>data/</code> by <code>scripts/build_web.py</code> · 25 verified sources tracked.
+      Built from validated YAML in <code>data/</code> by <code>scripts/build_web.py</code> · 25 verified sources tracked · <a href="https://github.com/elyager/evals-in-plain-english" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
     </div>
   </footer>
 
@@ -364,7 +365,8 @@
         </article>`).join('');
     }
 
-    fetch('./data.json').then(r => r.json()).then(d => {
+    const dataUrl = window.location.pathname.endsWith('/evals') ? '/evals/data.json' : './data.json';
+    fetch(dataUrl).then(r => r.json()).then(d => {
       DATA = d;
       BM_BY_ID = Object.fromEntries(DATA.benchmarks.map(b => [b.id, b]));
       CAT_BY_ID = Object.fromEntries(DATA.categories.map(c => [c.id, c]));
