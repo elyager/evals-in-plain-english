@@ -1,0 +1,49 @@
+id: fun-realtime-asr
+display_name: Fun-Realtime-ASR
+provider: Alibaba / FunAudio
+modality: audio
+release_date: '2026-11-15'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Metered per audio minute/hour.
+    cost_per_task_tier: low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: instant
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: '#1 overall on Artificial Analysis Speech-to-Text (~1.73% AA-WER Index).'
+scores:
+- benchmark_id: aa-stt
+  value: 1.73
+  unit: error_rate
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#1 overall AA-WER Index (1.73%, lower is better).'
+use_case_placement:
+  excels_at:
+  - use_case_id: speech-to-text-transcription
+    tier: best_in_class
+    rationale: Lowest overall Word Error Rate on Artificial Analysis STT (~1.73% AA-WER).
+  weak_or_avoid_for: []
+  summary_verdict: Top accuracy Speech-to-Text model on Artificial Analysis (~1.73% WER across AgentTalk,
+    VoxPopuli, and Earnings22).

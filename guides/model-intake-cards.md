@@ -2,20 +2,34 @@
 
 # Baseline Model Intake Cards (Dec 2026 Cohort)
 
-Structured evaluation cards for **8 reference models** (frontier closed, mid-tier value, and open-weights/local). See [use-case-recommendations.md](use-case-recommendations.md) for task-by-task picks.
+Structured evaluation cards for **22 reference models** (frontier closed, mid-tier value, and open-weights/local). See [use-case-recommendations.md](use-case-recommendations.md) for task-by-task picks.
 
 ## Cohort Overview
 
-| Model | Provider | Weights / License | $/1M In / Out | Context | Cost Tier | Reasoning Profile | Hallucination |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| [Claude Fable 5.2](#claude-fable-5-2) | Anthropic | Proprietary | $8 / $40 (cache $0.2) | 1.05M | `premium` | `slow_deep` | `low` |
-| [GPT-6.3 Astra](#gpt-6-3-astra) | OpenAI | Proprietary | $8 / $40 (cache $0.4) | 1.05M | `premium` | `slow_deep` | `low` |
-| [Claude Opus 5.5](#claude-opus-5-5) | Anthropic | Proprietary | $4 / $20 (cache $0.2) | 1M | `high` | `configurable` | `low` |
-| [Gemini 4 Neon](#gemini-4-neon) | Google DeepMind | Proprietary | $3 / $15 | 1M | `medium` | `configurable` | `low` |
-| [Claude Sonnet 5.5](#claude-sonnet-5-5) | Anthropic | Proprietary | $2 / $10 (cache $0.1) | 1M | `low` | `fast` | `low` |
-| [Kimi K3.1 Pro](#kimi-k3-1-pro) | Moonshot AI | Open (`open_weights_custom`) | $2 / $10 (cache $0.2) | 1.05M | `low` | `configurable` | `low` |
-| [Qwen3.8-27B](#qwen3-8-27b) | Alibaba Cloud (Qwen) | Open (`apache_2`) | $0.18 / $1.95 | 1M | `ultra_low` | `fast` | `medium` |
-| [DeepSeek-V4.1 Flash](#deepseek-v4-1-flash) | DeepSeek | Open (`mit`) | $0.22 / $0.9 (cache $0.005) | 1.05M | `ultra_low` | `fast` | `medium` |
+| Modality | Model | Provider | Weights / License | Pricing | Context | Cost Tier | Speed / Profile |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| `LLM` | [Claude Fable 5.2](#claude-fable-5-2) | Anthropic | Proprietary | $8 / $40 (cache $0.2) | 1.05M | `premium` | `slow_deep` |
+| `LLM` | [GPT-6.3 Astra](#gpt-6-3-astra) | OpenAI | Proprietary | $8 / $40 (cache $0.4) | 1.05M | `premium` | `slow_deep` |
+| `LLM` | [Claude Opus 5.5](#claude-opus-5-5) | Anthropic | Proprietary | $4 / $20 (cache $0.2) | 1M | `high` | `configurable` |
+| `LLM` | [Gemini 4 Neon](#gemini-4-neon) | Google DeepMind | Proprietary | $3 / $15 | 1M | `medium` | `configurable` |
+| `LLM` | [Claude Sonnet 5.5](#claude-sonnet-5-5) | Anthropic | Proprietary | $2 / $10 (cache $0.1) | 1M | `low` | `fast` |
+| `LLM` | [Kimi K3.1 Pro](#kimi-k3-1-pro) | Moonshot AI | Open (`open_weights_custom`) | $2 / $10 (cache $0.2) | 1.05M | `low` | `configurable` |
+| `LLM` | [Qwen3.8-27B](#qwen3-8-27b) | Alibaba Cloud (Qwen) | Open (`apache_2`) | $0.18 / $1.95 | 1M | `ultra_low` | `fast` |
+| `LLM` | [DeepSeek-V4.1 Flash](#deepseek-v4-1-flash) | DeepSeek | Open (`mit`) | $0.22 / $0.9 (cache $0.005) | 1.05M | `ultra_low` | `fast` |
+| `3D` | [Tripo 3.1](#tripo-3-1) | Tripo AI | Proprietary | Credit/per-mesh pricing (text-to-3D & image-to-3D with retopology/rigging). | — | `medium` | `fast` |
+| `3D` | [World Labs Atlas](#world-labs-atlas) | World Labs | Proprietary | Platform subscription / per-world generation (replacing sunsetting Marble platform). | — | `high` | `configurable` |
+| `3D` | [Hunyuan3D 3.1 (PolyGen)](#hunyuan3d-3-1) | Tencent | Open (`open_weights_custom`) | Self-hostable open-weights 3D mesh generator (check Tencent license for large commercial scale). | — | `ultra_low` | `fast` |
+| `AUDIO` | [Eleven v4 Turbo](#eleven-v4-turbo) | ElevenLabs | Proprietary | Metered per character / minute; low-latency Turbo tier for live voice apps. | — | `medium` | `instant` |
+| `AUDIO` | [Fun-Realtime-ASR](#fun-realtime-asr) | Alibaba / FunAudio | Proprietary | Metered per audio minute/hour. | — | `low` | `instant` |
+| `AUDIO` | [Gemini Live Duplex 1](#gemini-live-duplex-1) | Google DeepMind | Proprietary | Real-time audio streaming / live session pricing. | — | `medium` | `instant` |
+| `AUDIO` | [Qwen-Audio-3.1-TTS-Plus](#qwen-audio-3-1-tts-plus) | Alibaba Cloud (Qwen) | Proprietary | Metered per 1M characters; QwenAudio4-TTS-Preview also leads Controlled Voice cloning. | — | `low` | `fast` |
+| `AUDIO` | [SOV-Transcribe-1](#sov-transcribe-1) | Salesforce | Open (`apache_2`) | Self-hostable open-weights STT. | — | `ultra_low` | `instant` |
+| `IMAGE` | [GPT Image 2.6 Sunburst](#gpt-image-2-6-sunburst) | OpenAI | Proprietary | Metered per generated/edited image (max quality tier). | — | `high` | `configurable` |
+| `IMAGE` | [MAI-Image-2.7](#mai-image-2-7) | Microsoft AI | Proprietary | Metered per image; Flash variant available for faster/cheaper edits. | — | `medium` | `fast` |
+| `IMAGE` | [Nano Banana 3](#nano-banana-3) | Google | Proprietary | Fast, cost-efficient image generation and editing tier. | — | `low` | `fast` |
+| `VIDEO` | [HappyWan](#happywan) | Alibaba | Proprietary | Metered per generated video clip; competitive Alibaba video tier. | — | `medium` | `fast` |
+| `VIDEO` | [Muse Video 2 (720p)](#muse-video-2) | Meta | Proprietary | Metered per generated video second (with synchronized audio). | — | `high` | `configurable` |
+| `VIDEO` | [PixVerse V7](#pixverse-v7) | PixVerse | Proprietary | Fast commercial video generation pricing. | — | `low` | `fast` |
 
 ---
 
@@ -118,6 +132,74 @@ Structured evaluation cards for **8 reference models** (frontier closed, mid-tie
 > **Verdict:** Best-value proprietary workhorse for interactive pair programming, fast UI iteration, and high-volume production tool-calling agents.
 
 
+<a id="eleven-v4-turbo"></a>
+## Eleven v4 Turbo (ElevenLabs)
+
+- **Released:** `2026-10-15` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per character / minute; low-latency Turbo tier for live voice apps. per 1M tokens (`medium`)
+- **Speed & Reasoning:** Profile `instant`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #2 on AA-TTS (~1345 Elo) with top-tier ElevenLabs managed voice agent ecosystem.
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-TTS (Text-to-Speech Leaderboards)](https://artificialanalysis.ai/) | **1345.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #2 on AA-TTS Speech Arena (~1345 Elo). |
+
+**Excels At:**
+- **Natural Text-to-Speech & Real-Time Voice Agents** (`strong_value`): Ultra-low time-to-first-audio (~1345 Elo) plus turnkey ElevenLabs voice-agent orchestration.
+
+> **Verdict:** Low-latency TTS and voice-agent staple (~1345 Elo) ideal for snappy multilingual voiceovers and production voice bots.
+
+
+<a id="fun-realtime-asr"></a>
+## Fun-Realtime-ASR (Alibaba / FunAudio)
+
+- **Released:** `2026-11-15` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per audio minute/hour. per 1M tokens (`low`)
+- **Speed & Reasoning:** Profile `instant`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #1 overall on Artificial Analysis Speech-to-Text (~1.73% AA-WER Index).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-STT (Speech-to-Text Leaderboard)](https://artificialanalysis.ai/) | **1.73** (`error_rate`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #1 overall AA-WER Index (1.73%, lower is better). |
+
+**Excels At:**
+- **High-Accuracy Speech-to-Text & Live Transcription** (`best_in_class`): Lowest overall Word Error Rate on Artificial Analysis STT (~1.73% AA-WER).
+
+> **Verdict:** Top accuracy Speech-to-Text model on Artificial Analysis (~1.73% WER across AgentTalk, VoxPopuli, and Earnings22).
+
+
+<a id="gpt-image-2-6-sunburst"></a>
+## GPT Image 2.6 Sunburst (OpenAI)
+
+- **Released:** `2026-11-15` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per generated/edited image (max quality tier). per 1M tokens (`high`)
+- **Speed & Reasoning:** Profile `configurable`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #1 on AA-Image-T2I v2.1 (~1266 Elo) and #2 on AA-Image-Editing v2.1 (~1211 Elo).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-Image-T2I (Text-to-Image Arena)](https://artificialanalysis.ai/) | **1266.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | max | #1 overall on Artificial Analysis Image Arena T2I v2.1. |
+| [AA-Image-Editing Arena](https://artificialanalysis.ai/) | **1211.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | max | #2 overall on Artificial Analysis Image Editing v2.1. |
+
+**Excels At:**
+- **Text-to-Image Generation & Marketing Visuals** (`best_in_class`): Clear #1 on AA-Image-T2I v2.1 (~1266 Elo) with strong typography and prompt fidelity.
+- **Precise Image Editing & Multi-Image Compositing** (`top_tier`): #2 on AA-Image-Editing v2.1 (~1211 Elo), trailing only MAI-Image-2.7.
+
+> **Verdict:** The #1 text-to-image flagship on Artificial Analysis v2.1 and a top-2 image editor when maximum visual fidelity matters.
+
+
 <a id="gpt-6-3-astra"></a>
 ## GPT-6.3 Astra (OpenAI)
 
@@ -184,6 +266,193 @@ Structured evaluation cards for **8 reference models** (frontier closed, mid-tie
 > **Verdict:** Standout mid-tier ($3/$15) all-rounder for multimodal vision, 1M-token document/codebase synthesis, web research, and clear technical debugging.
 
 
+<a id="gemini-live-duplex-1"></a>
+## Gemini Live Duplex 1 (Google DeepMind)
+
+- **Released:** `2026-11-20` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Real-time audio streaming / live session pricing. per 1M tokens (`medium`)
+- **Speed & Reasoning:** Profile `instant`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Leads Artificial Analysis Speech Agent Arena for full-duplex conversational dynamics and interruption handling.
+
+**Excels At:**
+- **Natural Text-to-Speech & Real-Time Voice Agents** (`best_in_class`): Top-ranked native full-duplex Speech-to-Speech model on AA Voice Agents Arena.
+
+> **Verdict:** Leading native full-duplex real-time voice agent for natural turn-taking and low-latency live conversations.
+
+
+<a id="happywan"></a>
+## HappyWan (Alibaba)
+
+- **Released:** `2026-12-08` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per generated video clip; competitive Alibaba video tier. per 1M tokens (`medium`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Co-#1 on AA-Video-I2V (~1186 Elo) and #3 on AA-Video-T2V (~1197 Elo).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-Video-I2V (Image-to-Video Arena)](https://artificialanalysis.ai/) | **1186.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | Tied #1 on AA-Video-I2V (~1186 Elo). |
+| [AA-Video-T2V (Text-to-Video Arena)](https://artificialanalysis.ai/) | **1197.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #3 on AA-Video-T2V (~1197 Elo). |
+
+**Excels At:**
+- **Text/Image-to-Video & AI Video Editing** (`best_in_class`): Tied #1 on AA-Video-I2V (~1186 Elo) for animating approved product/hero keyframes.
+
+> **Verdict:** Co-leader for Image-to-Video animation (#1 tied on AA-Video-I2V) and top-3 for Text-to-Video.
+
+
+<a id="mai-image-2-7"></a>
+## MAI-Image-2.7 (Microsoft AI)
+
+- **Released:** `2026-11-20` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per image; Flash variant available for faster/cheaper edits. per 1M tokens (`medium`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #1 on AA-Image-Editing v2.1 (~1218 Elo) with strong subject preservation.
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-Image-Editing Arena](https://artificialanalysis.ai/) | **1218.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #1 overall on Artificial Analysis Image Editing v2.1. |
+| [AA-Image-T2I (Text-to-Image Arena)](https://artificialanalysis.ai/) | **1206.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #6 overall on AA-Image-T2I v2.1. |
+
+**Excels At:**
+- **Precise Image Editing & Multi-Image Compositing** (`best_in_class`): #1 on AA-Image-Editing v2.1 (~1218 Elo) for surgical edits without distorting untouched areas.
+- **Text-to-Image Generation & Marketing Visuals** (`top_tier`): Top-6 on AA-Image-T2I v2.1 (~1206 Elo).
+
+> **Verdict:** Top-ranked precision image editor (#1 on AA-Image-Editing v2.1) with a faster Flash sibling for high-volume retouching.
+
+
+<a id="muse-video-2"></a>
+## Muse Video 2 (720p) (Meta)
+
+- **Released:** `2026-12-10` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per generated video second (with synchronized audio). per 1M tokens (`high`)
+- **Speed & Reasoning:** Profile `configurable`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #1 on AA-Video-T2V (~1260 Elo) and #3 on AA-Video-I2V (~1185 Elo).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-Video-T2V (Text-to-Video Arena)](https://artificialanalysis.ai/) | **1260.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | Clear #1 on AA-Video-T2V (~1260 Elo). |
+| [AA-Video-I2V (Image-to-Video Arena)](https://artificialanalysis.ai/) | **1185.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #3 on AA-Video-I2V (~1185 Elo), virtually tied for #1. |
+
+**Excels At:**
+- **Text/Image-to-Video & AI Video Editing** (`best_in_class`): Clear #1 on AA-Video-T2V (~1260 Elo) and virtually tied for #1 on AA-Video-I2V (~1185 Elo).
+
+> **Verdict:** Dec 2026 text-to-video leader (#1 on AA-Video-T2V by ~50 Elo) and top-3 image-to-video contender with native audio.
+
+
+<a id="nano-banana-3"></a>
+## Nano Banana 3 (Google)
+
+- **Released:** `2026-12-05` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Fast, cost-efficient image generation and editing tier. per 1M tokens (`low`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Top-5 on AA-Image-T2I (~1213 Elo) and #6 on AA-Image-Editing (~1189 Elo).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-Image-T2I (Text-to-Image Arena)](https://artificialanalysis.ai/) | **1213.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | Top-5 on AA-Image-T2I v2.1 (~1213 Elo). |
+| [AA-Image-Editing Arena](https://artificialanalysis.ai/) | **1189.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #6 on AA-Image-Editing v2.1 (~1189 Elo). |
+
+**Excels At:**
+- **Text-to-Image Generation & Marketing Visuals** (`strong_value`): Top-5 AA-Image-T2I (~1213 Elo) with fast turnaround for rapid marketing iteration.
+- **Precise Image Editing & Multi-Image Compositing** (`strong_value`): Strong #6 AA-Image-Editing (~1189 Elo) at fast value speed.
+
+> **Verdict:** Fast, high-value Google image generator and editor sitting in the top 6 of both AA-Image v2.1 leaderboards.
+
+
+<a id="pixverse-v7"></a>
+## PixVerse V7 (PixVerse)
+
+- **Released:** `2026-12-05` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Fast commercial video generation pricing. per 1M tokens (`low`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Co-#1 on AA-Video-I2V (~1186 Elo) and #2 on AA-Video-T2V (~1209 Elo).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-Video-I2V (Image-to-Video Arena)](https://artificialanalysis.ai/) | **1186.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | Tied #1 on AA-Video-I2V (~1186 Elo). |
+| [AA-Video-T2V (Text-to-Video Arena)](https://artificialanalysis.ai/) | **1209.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #2 on AA-Video-T2V (~1209 Elo). |
+
+**Excels At:**
+- **Text/Image-to-Video & AI Video Editing** (`strong_value`): Tied #1 on AA-Video-I2V (~1186) and #2 on AA-Video-T2V (~1209) with strong production speed.
+
+> **Verdict:** Versatile top-2 video generator across both Image-to-Video and Text-to-Video tracks.
+
+
+<a id="qwen-audio-3-1-tts-plus"></a>
+## Qwen-Audio-3.1-TTS-Plus (Alibaba Cloud (Qwen))
+
+- **Released:** `2026-11-10` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Metered per 1M characters; QwenAudio4-TTS-Preview also leads Controlled Voice cloning. per 1M tokens (`low`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #1 on Artificial Analysis Speech Arena Provider Voices (~1360 Elo).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-TTS (Text-to-Speech Leaderboards)](https://artificialanalysis.ai/) | **1360.0** (`elo`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #1 on AA-TTS Speech Arena Provider Voices (~1360 Elo). |
+
+**Excels At:**
+- **Natural Text-to-Speech & Real-Time Voice Agents** (`best_in_class`): #1 on AA-TTS Provider Voices (~1360 Elo) for natural, expressive speech synthesis.
+
+> **Verdict:** Top-ranked Text-to-Speech synthesis quality on Artificial Analysis (~1360 Elo) for natural voiceovers and modular voice stacks.
+
+
+<a id="tripo-3-1"></a>
+## Tripo 3.1 (Tripo AI)
+
+- **Released:** `2026-11-01` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Credit/per-mesh pricing (text-to-3D & image-to-3D with retopology/rigging). per 1M tokens (`medium`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Top-tier contender on 3D AI Arena for textures, automated retopology, rigging, and production-ready .glb/.obj assets.
+
+**Excels At:**
+- **Native 3D Mesh/Asset & Explorable World Generation** (`best_in_class`): Top 3D Arena contender for fast, textured, retopologized game/AR meshes ready for Blender & Unity.
+
+> **Verdict:** Production-ready native 3D mesh generator excelling at speed, texturing, automated retopology, and rigging.
+
+
+<a id="world-labs-atlas"></a>
+## World Labs Atlas (World Labs)
+
+- **Released:** `2026-12-01` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** No (proprietary cloud API)
+- **Cost & Value:** Platform subscription / per-world generation (replacing sunsetting Marble platform). per 1M tokens (`high`)
+- **Speed & Reasoning:** Profile `configurable`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Successor to World Labs Marble for persistent, explorable 3D spaces from text, images, or video.
+
+**Excels At:**
+- **Native 3D Mesh/Asset & Explorable World Generation** (`top_tier`): Category leader for generating persistent, explorable 3D virtual environments rather than single object meshes.
+
+> **Verdict:** Flagship generative 3D world model (successor to Marble) for persistent, navigable 3D environments.
+
+
 <a id="deepseek-v4-1-flash"></a>
 ## DeepSeek-V4.1 Flash (DeepSeek)
 
@@ -205,6 +474,22 @@ Structured evaluation cards for **8 reference models** (frontier closed, mid-tie
 - **High-Stakes Factual Q&A (Low Hallucination Tolerance)**: For zero-tolerance factual tasks, verify against AA-Omniscience leaders like GPT-6.3 Astra.
 
 > **Verdict:** Unbeatable MIT-licensed Pareto cost/efficiency champion — 1M context, 384k output, and sub-cent caching for high-volume coding and agentic pipelines.
+
+
+<a id="hunyuan3d-3-1"></a>
+## Hunyuan3D 3.1 (PolyGen) (Tencent)
+
+- **Released:** `2026-10-15` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** Yes (`open_weights_custom`, Open weights, hardware: `single_gpu_24gb`)
+- **Cost & Value:** Self-hostable open-weights 3D mesh generator (check Tencent license for large commercial scale). per 1M tokens (`ultra_low`)
+- **Speed & Reasoning:** Profile `fast`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — Top open-weights native 3D generator praised for clean polygon budgets (PolyGen) and structural geometry fidelity.
+
+**Excels At:**
+- **Native 3D Mesh/Asset & Explorable World Generation** (`best_in_class`): Top open-weights 3D mesh generator with PolyGen clean topology and strong structural fidelity.
+
+> **Verdict:** Leading open-weights native 3D mesh generator for clean polygon budgets and self-hosted 3D asset pipelines.
 
 
 <a id="kimi-k3-1-pro"></a>
@@ -250,4 +535,26 @@ Structured evaluation cards for **8 reference models** (frontier closed, mid-tie
 - **Desktop GUI & Computer-Use Automation**: Long-horizon (>1h) GUI trajectories require frontier flagship models.
 
 > **Verdict:** Best Apache-2.0 single-workstation / single-GPU local model — multimodal, fast, and genuinely useful for private local coding and document work.
+
+
+<a id="sov-transcribe-1"></a>
+## SOV-Transcribe-1 (Salesforce)
+
+- **Released:** `2026-10-20` | **Intake:** `2026-12-19` | **Verification:** `independently_verified`
+- **Open-Weights & Local:** Yes (`apache_2`, Open weights, hardware: `single_gpu_24gb`)
+- **Cost & Value:** Self-hostable open-weights STT. per 1M tokens (`ultra_low`)
+- **Speed & Reasoning:** Profile `instant`
+- **Effective Context:** N/A (standalone media) (recall tier: `n_a`) — Standalone media model (not a long-context text LLM).
+- **Reliability & Hallucination:** Tier `low` — #1 open-weights STT model on Artificial Analysis (~2.28% AA-WER Index).
+
+**Verified Anchor Scores:**
+
+| Benchmark | Score | Source | Effort / Harness | Notes |
+| :--- | :---: | :--- | :--- | :--- |
+| [AA-STT (Speech-to-Text Leaderboard)](https://artificialanalysis.ai/) | **2.28** (`error_rate`) | [Artificial Analysis](https://artificialanalysis.ai/) | default | #1 open-weights STT model (~2.28% AA-WER, lower is better). |
+
+**Excels At:**
+- **High-Accuracy Speech-to-Text & Live Transcription** (`best_in_class`): #1 open-weights STT (~2.28% AA-WER) for private, on-prem audio transcription.
+
+> **Verdict:** Best open-weights Speech-to-Text model (~2.28% AA-WER) when audio must stay private or self-hosted.
 

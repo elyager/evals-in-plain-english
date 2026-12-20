@@ -264,7 +264,7 @@ def fmt_price(cost: dict) -> str:
     pout = cost.get("output_per_1m_usd")
     pcache = cost.get("cached_input_per_1m_usd")
     if pin is None or pout is None:
-        return "—"
+        return cost.get("pricing_notes") or "Metered per asset"
     base = f"${pin:g} / ${pout:g}"
     if pcache is not None:
         base += f" (cache ${pcache:g})"
@@ -289,18 +289,19 @@ def render_model_intake_cards(
         f"Structured evaluation cards for **{len(models)} reference models** (frontier closed, mid-tier value, and open-weights/local). "
         "See [use-case-recommendations.md](use-case-recommendations.md) for task-by-task picks.\n\n",
         "## Cohort Overview\n\n",
-        "| Model | Provider | Weights / License | $/1M In / Out | Context | Cost Tier | Reasoning Profile | Hallucination |\n",
-        "| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |\n",
+        "| Modality | Model | Provider | Weights / License | Pricing | Context | Cost Tier | Speed / Profile |\n",
+        "| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :---: |\n",
     ]
-    for m in sorted(models.values(), key=lambda x: (x["practical_profile"]["open_weights"]["available"], -(x["practical_profile"]["cost"]["output_per_1m_usd"] or 0))):
+    for m in sorted(models.values(), key=lambda x: (x.get("modality", "llm") != "llm", x.get("modality", "llm"), x["practical_profile"]["open_weights"]["available"], -(x["practical_profile"]["cost"]["output_per_1m_usd"] or 0))):
         pp = m["practical_profile"]
         ow = pp["open_weights"]
+        mod = m.get("modality", "llm").upper()
         wt = f"Open (`{ow['license']}`)" if ow["available"] else "Proprietary"
-        ctx = f"{pp['effective_context']['advertised_tokens'] / 1_000_000:.2f}M".replace(".00M", "M")
+        adv = pp["effective_context"].get("advertised_tokens")
+        ctx = (f"{adv / 1_000_000:.2f}M".replace(".00M", "M") if adv >= 1_000_000 else f"{adv // 1000}k") if adv else "—"
         lines.append(
-            f"| [{m['display_name']}](#{m['id']}) | {m['provider']} | {wt} | {fmt_price(pp['cost'])} | "
-            f"{ctx} | `{pp['cost']['cost_per_task_tier']}` | `{pp['speed']['reasoning_wait_profile']}` | "
-            f"`{pp['reliability_and_hallucination']['hallucination_tier']}` |\n"
+            f"| `{mod}` | [{m['display_name']}](#{m['id']}) | {m['provider']} | {wt} | {fmt_price(pp['cost'])} | "
+            f"{ctx} | `{pp['cost']['cost_per_task_tier']}` | `{pp['speed']['reasoning_wait_profile']}` |\n"
         )
 
     lines.append("\n---\n")
@@ -326,8 +327,10 @@ def render_model_intake_cards(
             lines.append("- **Open-Weights & Local:** No (proprietary cloud API)\n")
         lines.append(f"- **Cost & Value:** {fmt_price(pp['cost'])} per 1M tokens (`{pp['cost']['cost_per_task_tier']}`)\n")
         lines.append(f"- **Speed & Reasoning:** Profile `{pp['speed']['reasoning_wait_profile']}`\n")
+        adv = pp["effective_context"].get("advertised_tokens")
+        ctx_str = f"{adv:,} tokens" if adv else "N/A (standalone media)"
         lines.append(
-            f"- **Effective Context:** {pp['effective_context']['advertised_tokens']:,} tokens "
+            f"- **Effective Context:** {ctx_str} "
             f"(recall tier: `{pp['effective_context']['reliable_recall_tier']}`) — {pp['effective_context']['notes']}\n"
         )
         lines.append(

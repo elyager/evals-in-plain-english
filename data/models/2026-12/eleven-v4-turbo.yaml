@@ -1,0 +1,49 @@
+id: eleven-v4-turbo
+display_name: Eleven v4 Turbo
+provider: ElevenLabs
+modality: audio
+release_date: '2026-10-15'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Metered per character / minute; low-latency Turbo tier for live voice apps.
+    cost_per_task_tier: medium
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: instant
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: '#2 on AA-TTS (~1345 Elo) with top-tier ElevenLabs managed voice agent ecosystem.'
+scores:
+- benchmark_id: aa-tts
+  value: 1345.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#2 on AA-TTS Speech Arena (~1345 Elo).'
+use_case_placement:
+  excels_at:
+  - use_case_id: tts-and-realtime-voice-agents
+    tier: strong_value
+    rationale: Ultra-low time-to-first-audio (~1345 Elo) plus turnkey ElevenLabs voice-agent orchestration.
+  weak_or_avoid_for: []
+  summary_verdict: Low-latency TTS and voice-agent staple (~1345 Elo) ideal for snappy multilingual voiceovers
+    and production voice bots.

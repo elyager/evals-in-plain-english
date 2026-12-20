@@ -1,0 +1,42 @@
+id: world-labs-atlas
+display_name: World Labs Atlas
+provider: World Labs
+modality: 3d
+release_date: '2026-12-01'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Platform subscription / per-world generation (replacing sunsetting Marble platform).
+    cost_per_task_tier: high
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: configurable
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Successor to World Labs Marble for persistent, explorable 3D spaces from text,
+      images, or video.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: native-3d-assets-and-worlds
+    tier: top_tier
+    rationale: Category leader for generating persistent, explorable 3D virtual environments rather than
+      single object meshes.
+  weak_or_avoid_for: []
+  summary_verdict: Flagship generative 3D world model (successor to Marble) for persistent, navigable
+    3D environments.

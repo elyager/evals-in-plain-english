@@ -1,0 +1,49 @@
+id: sov-transcribe-1
+display_name: SOV-Transcribe-1
+provider: Salesforce
+modality: audio
+release_date: '2026-10-20'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: true
+    license: apache_2
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: single_gpu_24gb
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Self-hostable open-weights STT.
+    cost_per_task_tier: ultra_low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: instant
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: '#1 open-weights STT model on Artificial Analysis (~2.28% AA-WER Index).'
+scores:
+- benchmark_id: aa-stt
+  value: 2.28
+  unit: error_rate
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#1 open-weights STT model (~2.28% AA-WER, lower is better).'
+use_case_placement:
+  excels_at:
+  - use_case_id: speech-to-text-transcription
+    tier: best_in_class
+    rationale: '#1 open-weights STT (~2.28% AA-WER) for private, on-prem audio transcription.'
+  weak_or_avoid_for: []
+  summary_verdict: Best open-weights Speech-to-Text model (~2.28% AA-WER) when audio must stay private
+    or self-hosted.

@@ -1,0 +1,61 @@
+id: nano-banana-3
+display_name: Nano Banana 3
+provider: Google
+modality: image
+release_date: '2026-12-05'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Fast, cost-efficient image generation and editing tier.
+    cost_per_task_tier: low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: 'Top-5 on AA-Image-T2I (~1213 Elo) and #6 on AA-Image-Editing (~1189 Elo).'
+scores:
+- benchmark_id: aa-image-t2i
+  value: 1213.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: Top-5 on AA-Image-T2I v2.1 (~1213 Elo).
+- benchmark_id: aa-image-editing
+  value: 1189.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#6 on AA-Image-Editing v2.1 (~1189 Elo).'
+use_case_placement:
+  excels_at:
+  - use_case_id: text-to-image-marketing-assets
+    tier: strong_value
+    rationale: Top-5 AA-Image-T2I (~1213 Elo) with fast turnaround for rapid marketing iteration.
+  - use_case_id: image-editing-retouching
+    tier: strong_value
+    rationale: 'Strong #6 AA-Image-Editing (~1189 Elo) at fast value speed.'
+  weak_or_avoid_for: []
+  summary_verdict: Fast, high-value Google image generator and editor sitting in the top 6 of both AA-Image
+    v2.1 leaderboards.

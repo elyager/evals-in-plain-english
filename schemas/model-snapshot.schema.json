@@ -19,6 +19,7 @@
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
     "display_name": { "type": "string", "minLength": 2 },
     "provider": { "type": "string", "minLength": 2 },
+    "modality": { "type": "string", "enum": ["llm", "image", "video", "audio", "3d"] },
     "release_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "intake_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "verification_status": {
@@ -54,6 +55,7 @@
             "input_per_1m_usd": { "type": ["number", "null"] },
             "output_per_1m_usd": { "type": ["number", "null"] },
             "cached_input_per_1m_usd": { "type": ["number", "null"] },
+            "pricing_notes": { "type": ["string", "null"] },
             "cost_per_task_tier": {
               "type": "string",
               "enum": ["ultra_low", "low", "medium", "high", "premium"]
@@ -76,8 +78,8 @@
           "type": "object",
           "required": ["advertised_tokens", "reliable_recall_tier"],
           "properties": {
-            "advertised_tokens": { "type": "integer", "minimum": 1024 },
-            "reliable_recall_tier": { "type": "string", "enum": ["high", "medium", "low", "unknown"] },
+            "advertised_tokens": { "type": ["integer", "null"], "minimum": 1024 },
+            "reliable_recall_tier": { "type": "string", "enum": ["high", "medium", "low", "unknown", "n_a"] },
             "notes": { "type": "string" }
           }
         },

@@ -293,11 +293,13 @@ def main() -> int:
       </div>
       <div class="controls">
         <div class="field" style="max-width:260px;">
-          <label for="md-filter">Weights Filter</label>
+          <label for="md-filter">Modality &amp; Weights Filter</label>
           <select id="md-filter">
-            <option value="all">All Cohort Models (8)</option>
-            <option value="proprietary">Proprietary Cloud APIs (5)</option>
-            <option value="open">Open-Weights / Self-Hostable (3)</option>
+            <option value="all">All Cohort Models ({len(models)})</option>
+            <option value="llm">LLMs &amp; Agents (8)</option>
+            <option value="media">Standalone Media &amp; 3D (14)</option>
+            <option value="open">Open-Weights / Self-Hostable</option>
+            <option value="proprietary">Proprietary Cloud APIs</option>
           </select>
         </div>
       </div>
@@ -439,22 +441,29 @@ def main() -> int:
       const f = document.getElementById('md-filter').value;
       const rows = DATA.models.filter(m => {{
         const open = m.practical_profile.open_weights.available;
+        const mod = m.modality || 'llm';
         if (f === 'open' && !open) return false;
         if (f === 'proprietary' && open) return false;
+        if (f === 'llm' && mod !== 'llm') return false;
+        if (f === 'media' && mod === 'llm') return false;
         return true;
       }});
       document.getElementById('md-grid').innerHTML = rows.map(m => {{
         const pp = m.practical_profile;
         const ow = pp.open_weights;
         const c = pp.cost;
-        const scores = m.scores.map(s => `<li><strong>${{esc(BM_BY_ID[s.benchmark_id].name)}}:</strong> ${{s.value}} (${{esc(s.effort_setting || 'default')}}${{s.harness ? ' / ' + esc(s.harness) : ''}})</li>`).join('');
+        const mod = (m.modality || 'llm').toUpperCase();
+        const priceBadge = (c.input_per_1m_usd !== null && c.output_per_1m_usd !== null)
+          ? `<span class="badge mono">$${{c.input_per_1m_usd}} / $${{c.output_per_1m_usd}} per 1M</span>`
+          : `<span class="badge">cost tier: ${{esc(c.cost_per_task_tier)}}</span>`;
+        const scores = m.scores.map(s => `<li><strong>${{esc(BM_BY_ID[s.benchmark_id].name)}}:</strong> ${{s.value}} (${{esc(s.unit)}} · ${{esc(s.effort_setting || 'default')}}${{s.harness ? ' / ' + esc(s.harness) : ''}})</li>`).join('');
         const excels = m.use_case_placement.excels_at.slice(0, 4).map(e => `<li><strong>${{esc(e.use_case_id)}}</strong> (${{esc(e.tier)}})</li>`).join('');
         return `<article class="card">
           <div class="meta">
-            <span class="badge ${{ow.available?'b-green':'b-accent'}}">${{ow.available ? 'Open: ' + esc(ow.license) : 'Proprietary'}}</span>
-            <span class="badge mono">$${{c.input_per_1m_usd}} / $${{c.output_per_1m_usd}} per 1M</span>
+            <span class="badge ${{mod==='LLM'?'b-accent':'b-amber'}}">${{esc(mod)}}</span>
+            <span class="badge ${{ow.available?'b-green':''}}">${{ow.available ? 'Open: ' + esc(ow.license) : 'Proprietary'}}</span>
+            ${{priceBadge}}
             <span class="badge">${{esc(pp.speed.reasoning_wait_profile)}}</span>
-            <span class="badge">hallucination: ${{esc(pp.reliability_and_hallucination.hallucination_tier)}}</span>
           </div>
           <h3>${{esc(m.display_name)}} <span class="muted">(${{esc(m.provider)}})</span></h3>
           <p class="muted">${{esc(m.use_case_placement.summary_verdict)}}</p>

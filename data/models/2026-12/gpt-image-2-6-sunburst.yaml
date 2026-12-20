@@ -1,0 +1,61 @@
+id: gpt-image-2-6-sunburst
+display_name: GPT Image 2.6 Sunburst
+provider: OpenAI
+modality: image
+release_date: '2026-11-15'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Metered per generated/edited image (max quality tier).
+    cost_per_task_tier: high
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: configurable
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: '#1 on AA-Image-T2I v2.1 (~1266 Elo) and #2 on AA-Image-Editing v2.1 (~1211 Elo).'
+scores:
+- benchmark_id: aa-image-t2i
+  value: 1266.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: max
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#1 overall on Artificial Analysis Image Arena T2I v2.1.'
+- benchmark_id: aa-image-editing
+  value: 1211.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: max
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#2 overall on Artificial Analysis Image Editing v2.1.'
+use_case_placement:
+  excels_at:
+  - use_case_id: text-to-image-marketing-assets
+    tier: best_in_class
+    rationale: 'Clear #1 on AA-Image-T2I v2.1 (~1266 Elo) with strong typography and prompt fidelity.'
+  - use_case_id: image-editing-retouching
+    tier: top_tier
+    rationale: '#2 on AA-Image-Editing v2.1 (~1211 Elo), trailing only MAI-Image-2.7.'
+  weak_or_avoid_for: []
+  summary_verdict: 'The #1 text-to-image flagship on Artificial Analysis v2.1 and a top-2 image editor
+    when maximum visual fidelity matters.'

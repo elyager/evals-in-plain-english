@@ -1,0 +1,42 @@
+id: hunyuan3d-3-1
+display_name: Hunyuan3D 3.1 (PolyGen)
+provider: Tencent
+modality: 3d
+release_date: '2026-10-15'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: true
+    license: open_weights_custom
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: single_gpu_24gb
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Self-hostable open-weights 3D mesh generator (check Tencent license for large commercial
+      scale).
+    cost_per_task_tier: ultra_low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Top open-weights native 3D generator praised for clean polygon budgets (PolyGen)
+      and structural geometry fidelity.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: native-3d-assets-and-worlds
+    tier: best_in_class
+    rationale: Top open-weights 3D mesh generator with PolyGen clean topology and strong structural fidelity.
+  weak_or_avoid_for: []
+  summary_verdict: Leading open-weights native 3D mesh generator for clean polygon budgets and self-hosted
+    3D asset pipelines.

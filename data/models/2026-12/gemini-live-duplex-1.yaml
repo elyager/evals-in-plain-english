@@ -1,0 +1,41 @@
+id: gemini-live-duplex-1
+display_name: Gemini Live Duplex 1
+provider: Google DeepMind
+modality: audio
+release_date: '2026-11-20'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Real-time audio streaming / live session pricing.
+    cost_per_task_tier: medium
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: instant
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Leads Artificial Analysis Speech Agent Arena for full-duplex conversational dynamics
+      and interruption handling.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: tts-and-realtime-voice-agents
+    tier: best_in_class
+    rationale: Top-ranked native full-duplex Speech-to-Speech model on AA Voice Agents Arena.
+  weak_or_avoid_for: []
+  summary_verdict: Leading native full-duplex real-time voice agent for natural turn-taking and low-latency
+    live conversations.

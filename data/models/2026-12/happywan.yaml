@@ -1,0 +1,57 @@
+id: happywan
+display_name: HappyWan
+provider: Alibaba
+modality: video
+release_date: '2026-12-08'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Metered per generated video clip; competitive Alibaba video tier.
+    cost_per_task_tier: medium
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: 'Co-#1 on AA-Video-I2V (~1186 Elo) and #3 on AA-Video-T2V (~1197 Elo).'
+scores:
+- benchmark_id: aa-video-i2v
+  value: 1186.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: 'Tied #1 on AA-Video-I2V (~1186 Elo).'
+- benchmark_id: aa-video-t2v
+  value: 1197.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#3 on AA-Video-T2V (~1197 Elo).'
+use_case_placement:
+  excels_at:
+  - use_case_id: video-generation-editing
+    tier: best_in_class
+    rationale: 'Tied #1 on AA-Video-I2V (~1186 Elo) for animating approved product/hero keyframes.'
+  weak_or_avoid_for: []
+  summary_verdict: Co-leader for Image-to-Video animation (#1 tied on AA-Video-I2V) and top-3 for Text-to-Video.

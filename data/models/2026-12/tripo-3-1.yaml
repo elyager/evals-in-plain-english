@@ -1,0 +1,42 @@
+id: tripo-3-1
+display_name: Tripo 3.1
+provider: Tripo AI
+modality: 3d
+release_date: '2026-11-01'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Credit/per-mesh pricing (text-to-3D & image-to-3D with retopology/rigging).
+    cost_per_task_tier: medium
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Top-tier contender on 3D AI Arena for textures, automated retopology, rigging,
+      and production-ready .glb/.obj assets.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: native-3d-assets-and-worlds
+    tier: best_in_class
+    rationale: Top 3D Arena contender for fast, textured, retopologized game/AR meshes ready for Blender
+      & Unity.
+  weak_or_avoid_for: []
+  summary_verdict: Production-ready native 3D mesh generator excelling at speed, texturing, automated
+    retopology, and rigging.

@@ -1,0 +1,49 @@
+id: qwen-audio-3-1-tts-plus
+display_name: Qwen-Audio-3.1-TTS-Plus
+provider: Alibaba Cloud (Qwen)
+modality: audio
+release_date: '2026-11-10'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: null
+    output_per_1m_usd: null
+    cached_input_per_1m_usd: null
+    pricing_notes: Metered per 1M characters; QwenAudio4-TTS-Preview also leads Controlled Voice cloning.
+    cost_per_task_tier: low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: null
+    reliable_recall_tier: n_a
+    notes: Standalone media model (not a long-context text LLM).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: '#1 on Artificial Analysis Speech Arena Provider Voices (~1360 Elo).'
+scores:
+- benchmark_id: aa-tts
+  value: 1360.0
+  unit: elo
+  source_tier: tier_1_hub
+  source_id: artificial-analysis
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-19'
+  notes: '#1 on AA-TTS Speech Arena Provider Voices (~1360 Elo).'
+use_case_placement:
+  excels_at:
+  - use_case_id: tts-and-realtime-voice-agents
+    tier: best_in_class
+    rationale: '#1 on AA-TTS Provider Voices (~1360 Elo) for natural, expressive speech synthesis.'
+  weak_or_avoid_for: []
+  summary_verdict: Top-ranked Text-to-Speech synthesis quality on Artificial Analysis (~1360 Elo) for
+    natural voiceovers and modular voice stacks.
