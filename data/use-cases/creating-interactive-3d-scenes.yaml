@@ -1,0 +1,36 @@
+id: creating-interactive-3d-scenes
+name: Creating Interactive 3D Scenes, WebGL & Browser Games
+phase: 1
+category_ids:
+- web-and-3d-code
+user_intent_examples:
+- Build an interactive Three.js 3D product viewer or architectural scene
+- Generate a playable 3D browser mini-game with lighting, physics, and camera controls
+- Write procedural WebGL shaders or interactive 3D data visualizations
+benchmarks:
+  primary:
+  - benchmark_id: aa-3d
+    why: Directly grades interactive 3D Three.js scene generation via blind pairwise voting.
+  - benchmark_id: designarena-3d-gamedev
+    why: Evaluates visual quality, spatial composition, and playability in rendered 3D/game outputs.
+  secondary:
+  - benchmark_id: spatial-bench
+    why: Checks raw 3D coordinate, depth, and rotation math when complex geometry breaks.
+  - benchmark_id: arena-webdev
+    why: Sanity-checks general HTML/JS stability and UI chrome around the 3D canvas.
+  ignore:
+  - benchmark_id: livecodebench
+    why: Competitive algorithms do not predict 3D visual composition or Three.js API fluency.
+  - benchmark_id: mmlu
+    why: General trivia has zero relevance to spatial 3D coding.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: medium
+  speed_and_latency: medium
+  open_weights_availability: low
+  effective_context: low
+selection_rules_plain_english:
+- 'Pick models leading AA-3D and DesignArena 3D rather than assuming the #1 SWE coding model writes good
+  3D.'
+- Watch for hallucinated Three.js/WebGL imports — a single wrong CDN or deprecated API yields a blank
+  canvas.

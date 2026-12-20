@@ -1,0 +1,29 @@
+id: desktop-gui-computer-use
+name: Desktop GUI & Computer-Use Automation
+phase: 1
+category_ids:
+- computer-use
+user_intent_examples:
+- Automate repetitive tasks across native macOS/Ubuntu/Windows GUI apps with no API
+- Click through multi-window desktop workflows (spreadsheets, settings, native tools)
+benchmarks:
+  primary:
+  - benchmark_id: osworld-2
+    why: Gold standard for screenshot-click-keyboard control across real desktop apps and >1-hour workflows.
+  secondary:
+  - benchmark_id: metr-time-horizon
+    why: Indicates whether the agent stays coherent across long autonomous trajectories.
+  - benchmark_id: mmmu-pro
+    why: Sanity-checks fine visual comprehension of dense UI screenshots.
+  ignore:
+  - benchmark_id: gaia-baseline
+    why: Baseline GAIA is saturated and doesn't test pixel-level GUI control.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: critical
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Always look at OSWorld 2.0 (long-horizon) rather than saturated 1.0 scores.
+- 'Per-step latency is make-or-break: a 50-step GUI workflow at 10 seconds/step takes over 8 minutes.'

@@ -1,0 +1,38 @@
+id: deepswe
+name: DeepSWE (Public Unperturbed)
+aliases:
+- Datacurve DeepSWE
+current_version: '1.0'
+phase: 1
+category_ids:
+- coding
+source_id: datacurve
+tracked_by_hubs: []
+official_url: https://deepswe.datacurve.ai
+repo_url: null
+plain_english:
+  one_liner: 113 newly written multi-file coding tasks that launched strong in May 2026 but saturated/overfit
+    within ~2 months of going public.
+  how_it_works: Freshly authored long-horizon software engineering tasks designed to avoid GitHub leakage,
+    graded by test suites.
+  high_score_means: Hard to interpret on its own today because rapid RL/benchmaxxing compressed scores;
+    check MaxxBench's perturbed score instead.
+  does_not_measure: Uncontaminated generalization once models have seen the public task distribution.
+quality_signals:
+  status: saturated
+  grading_method: execution
+  contamination_risk: high
+  scaffolding_sensitivity: high
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: 'Textbook example of Goodhart''s Law: went from high-signal launch to saturated in ~2
+  months.'
+caveats:
+- Never read unperturbed DeepSWE without checking MaxxBench's perturbation drop.
+pair_with:
+- maxxbench
+replaced_by:
+- maxxbench
+- frontiercode-2
+last_reviewed: '2026-12-19'

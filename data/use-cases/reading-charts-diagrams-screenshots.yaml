@@ -1,0 +1,30 @@
+id: reading-charts-diagrams-screenshots
+name: Reading Complex Charts, Diagrams & Technical Screenshots
+phase: 1
+category_ids:
+- vision-understanding
+user_intent_examples:
+- Interpret architecture diagrams, circuit schematics, scientific plots, or dense dashboard screenshots
+- Audit UI bugs or read text/tables embedded inside images
+benchmarks:
+  primary:
+  - benchmark_id: mmmu-pro
+    why: Forces true visual reading with 10 choices and zero text-only shortcuts.
+  - benchmark_id: gdp-pdf
+    why: Tests dense visual page layout and chart/table extraction.
+  secondary:
+  - benchmark_id: arena-vision
+    why: Captures everyday human helpfulness on messy photos and screenshots.
+  ignore:
+  - benchmark_id: mmmu-original
+    why: Saturated and solvable too often from text alone.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: medium
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: low
+selection_rules_plain_english:
+- Use MMMU-Pro as your primary filter for technical diagrams and GDP.pdf for dense document pages.
+- Double-check small axis labels or dense numbers with a quick spot check — vision models still misread
+  tiny text occasionally.

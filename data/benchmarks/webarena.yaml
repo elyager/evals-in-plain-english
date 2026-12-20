@@ -1,0 +1,36 @@
+id: webarena
+name: WebArena
+aliases:
+- WebVoyager
+current_version: '1.0'
+phase: 1
+category_ids:
+- computer-use
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Tests end-to-end browser automation across realistic self-hosted web apps (e-commerce, forums,
+    GitLab, CMS).
+  how_it_works: An agent navigates real web pages, fills forms, handles JavaScript UIs, and executes multi-step
+    checkouts or admin actions verified against actual backend state changes.
+  high_score_means: Reliable DOM/visual browser navigation and multi-page form execution.
+  does_not_measure: Open-ended web research synthesis or native desktop app control outside the browser.
+quality_signals:
+  status: approaching_ceiling
+  grading_method: execution
+  contamination_risk: medium
+  scaffolding_sensitivity: high
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Foundational browser-agent sandbox now approaching ceiling for top commercial web agents;
+  pair with OSWorld 2.0 and BrowseComp.
+caveats:
+- Self-hosted clone sites are cleaner than the messy live web (cookie banners, dynamic layouts, auth flows).
+pair_with:
+- osworld-2
+- browsecomp
+replaces_legacy: []
+last_reviewed: '2026-12-19'

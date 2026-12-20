@@ -1,0 +1,38 @@
+id: browsecomp
+name: BrowseComp
+aliases:
+- BrowseComp Web
+current_version: '1.0'
+phase: 1
+category_ids:
+- search-and-factuality
+- computer-use
+source_id: openai-evals
+tracked_by_hubs: []
+official_url: https://openai.com/
+repo_url: null
+plain_english:
+  one_liner: Tests whether a search-enabled AI can dig through multiple web pages to find obscure, verifiable
+    facts that a single Google search won't answer.
+  how_it_works: Gives agents multi-constraint research questions that require chaining searches, cross-referencing
+    sources, and verifying exact short answers.
+  high_score_means: Strong deep-research persistence — the model keeps digging across sources instead
+    of giving up or hallucinating after one search query.
+  does_not_measure: Offline/closed-book knowledge or software engineering.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Replaced saturated baseline GAIA as a primary deep-web-research stress test.
+caveats:
+- Scores depend heavily on the quality of the search API and browsing tool attached to the model.
+pair_with:
+- arena-search
+- aa-omniscience
+replaces_legacy:
+- gaia-baseline
+last_reviewed: '2026-12-19'

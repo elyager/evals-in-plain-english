@@ -1,0 +1,40 @@
+id: aa-tts
+name: AA-TTS (Text-to-Speech Leaderboards)
+aliases:
+- Artificial Analysis Speech Arena
+- Controlled Voice Leaderboard
+current_version: Live
+phase: 2
+category_ids:
+- media-audio-voice
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Blind listening tests comparing voice naturalness and expressiveness using both native provider
+    voices and standardized cloned reference voices.
+  how_it_works: Separates Provider Voice quality from Controlled Voice synthesis (cloning the same reference
+    voices across models) via blind Elo voting, paired with time-to-first-audio and price per million
+    characters.
+  high_score_means: Lifelike prosody, natural pauses, clean pronunciation, and fewer robotic glitches
+    in voiceovers or audio apps.
+  does_not_measure: Live turn-taking, interruption handling, or conversational reasoning.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Controlled Voice track removes voice-actor bias so you compare pure synthesis quality.
+caveats:
+- Test your target language/accent specifically — English Elo doesn't always transfer to Spanish or multilingual
+  speech.
+pair_with:
+- aa-voice-agents
+- aa-stt
+replaces_legacy: []
+last_reviewed: '2026-12-19'

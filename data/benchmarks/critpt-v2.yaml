@@ -1,0 +1,37 @@
+id: critpt-v2
+name: CritPt v2 (Hard Subset)
+aliases:
+- CritPt
+current_version: '2.0'
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Private 40-question hard scientific and technical benchmark run with code-execution tools
+    enabled.
+  how_it_works: Models tackle rigorous technical/scientific problems with access to a code interpreter,
+    graded on exact technical correctness inside Artificial Analysis Intelligence Index v5.
+  high_score_means: Strong ability to combine scientific reasoning with programmatic calculation.
+  does_not_measure: Creative writing, UI design, or general conversational warmth.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Private held-out subset in Artificial Analysis v5 (10% weight).
+caveats:
+- 40-question sample is relatively small — treat 2–3% gaps as statistical noise.
+pair_with:
+- terminal-bench-science
+- hle-diamond
+replaces_legacy:
+- gsm8k
+last_reviewed: '2026-12-19'

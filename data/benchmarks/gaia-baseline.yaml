@@ -1,0 +1,40 @@
+id: gaia-baseline
+name: GAIA (Baseline)
+aliases:
+- General AI Assistants
+current_version: '1.0'
+phase: 1
+category_ids:
+- computer-use
+- search-and-factuality
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Pioneering multi-tool assistant benchmark (web + files + reasoning) that top frontier agents
+    have now pushed past 90% saturation.
+  how_it_works: Asks practical multi-step questions requiring web search, PDF/spreadsheet reading, and
+    basic tool use.
+  high_score_means: Solid baseline assistant orchestration, though headroom at the frontier is nearly
+    exhausted.
+  does_not_measure: Multi-hour autonomous workflows or high-volume multi-file corporate projects.
+quality_signals:
+  status: saturated
+  grading_method: exact_match
+  contamination_risk: medium
+  scaffolding_sensitivity: high
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Top agents hit >90% on baseline GAIA; use BrowseComp, OSWorld 2.0, AA-Briefcase, and
+  METR for frontier separation.
+caveats:
+- Heavy harness sensitivity — always compare identical agent scaffolds.
+pair_with: []
+replaced_by:
+- osworld-2
+- browsecomp
+- aa-briefcase
+- metr-time-horizon
+last_reviewed: '2026-12-19'

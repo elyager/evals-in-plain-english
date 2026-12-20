@@ -1,0 +1,41 @@
+id: livecodebench
+name: LiveCodeBench
+aliases:
+- LCB
+current_version: Live
+phase: 1
+category_ids:
+- coding
+- reasoning-and-science
+source_id: livecodebench-org
+tracked_by_hubs: []
+official_url: https://livecodebench.github.io/
+repo_url: null
+plain_english:
+  one_liner: Contamination-free algorithmic coding test built from newly released competitive programming
+    problems.
+  how_it_works: Continuously pulls fresh problems from LeetCode, AtCoder, and Codeforces stamped with
+    release dates, testing code generation, self-repair, and execution prediction only on problems newer
+    than a model's training cutoff.
+  high_score_means: Sharp algorithmic thinking, data-structure mastery, and clean bug-free logic under
+    tricky edge cases.
+  does_not_measure: Multi-file software engineering, UI design, Three.js/3D visuals, or shell/DevOps skills.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Rolling timestamp filter keeps contamination low as long as you filter to post-cutoff
+  dates.
+caveats:
+- Competitive programming skill does not automatically translate into good frontend code or clean codebase
+  refactoring.
+pair_with:
+- frontiercode-2
+- aider-polyglot
+replaces_legacy:
+- humaneval
+last_reviewed: '2026-12-19'

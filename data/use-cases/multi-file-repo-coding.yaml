@@ -1,0 +1,38 @@
+id: multi-file-repo-coding
+name: Multi-File Repo Coding & Bug Fixing (IDE / Coding Agent)
+phase: 1
+category_ids:
+- coding
+user_intent_examples:
+- Refactor an authentication module across 12 files and keep all tests passing
+- Track down and fix a race condition in an unfamiliar production repository
+- Implement a new API feature with migrations, types, and unit tests
+benchmarks:
+  primary:
+  - benchmark_id: frontiercode-2
+    why: Private maintainer-grade repo benchmark testing whether real patches would actually be merged.
+  - benchmark_id: swe-bench-pro
+    why: Multi-language real-repository issue resolution verified by test suites.
+  - benchmark_id: maxxbench
+    why: Catches coding models that overfit or benchmaxxed public SWE tasks.
+  secondary:
+  - benchmark_id: terminal-bench
+    why: Verifies the agent can actually run tests, compilers, and git commands in a shell.
+  - benchmark_id: aider-polyglot
+    why: Checks clean multi-language diff editing without formatting errors.
+  ignore:
+  - benchmark_id: humaneval
+    why: Memorized 20-line Python puzzles tell you nothing about multi-file engineering.
+  - benchmark_id: swe-bench-verified
+    why: Retiring due to GitHub training leakage and ~60% flawed/unclear hard tests.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: critical
+  speed_and_latency: medium
+  open_weights_availability: low
+  effective_context: critical
+selection_rules_plain_english:
+- Prioritize models near the top of FrontierCode 2.0 and SWE-bench Pro that don't collapse on MaxxBench.
+- Compare cost per completed task (not just $/1M token sticker price) because coding agents burn heavy
+  context and retries.
+- Always run your top 2 finalists blindly on 3–5 real bugs from your own repo before switching your default.

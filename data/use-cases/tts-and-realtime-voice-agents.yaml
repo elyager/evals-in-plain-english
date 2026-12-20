@@ -1,0 +1,34 @@
+id: tts-and-realtime-voice-agents
+name: Natural Text-to-Speech & Real-Time Voice Agents
+phase: 2
+category_ids:
+- media-audio-voice
+- tool-use-and-reliability
+user_intent_examples:
+- Produce natural Spanish/English promotional voiceovers or audiobook narration
+- Build a real-time phone support or voice assistant that handles interruptions and tool calls
+benchmarks:
+  primary:
+  - benchmark_id: aa-tts
+    why: Blind listening Elo separating native voices from controlled cloned-voice synthesis quality.
+  - benchmark_id: aa-voice-agents
+    why: Benchmarks real-time full-duplex conversational feel, latency, and interruption handling.
+  secondary:
+  - benchmark_id: tau-bench
+    why: Critical when the voice agent must follow strict policies and call backend APIs reliably.
+  - benchmark_id: aa-stt
+    why: Needed when building modular STT + LLM + TTS voice stacks.
+  ignore:
+  - benchmark_id: arena-creative-writing
+    why: Good written prose doesn't mean natural spoken prosody or fast voice turn-taking.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: critical
+  open_weights_availability: medium
+  effective_context: medium
+selection_rules_plain_english:
+- For scripted voiceovers, prioritize AA-TTS Controlled Voice Elo and test pronunciation in your target
+  language.
+- For live voice agents with backend tools, compare native Speech-to-Speech against modular STT + fast
+  LLM + TTS — modular stacks often win on tool/policy reliability.

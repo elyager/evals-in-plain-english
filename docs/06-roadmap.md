@@ -15,42 +15,39 @@ This roadmap breaks **Evals in Plain English** into clean, shippable phases so e
 
 ---
 
-## Phase 1 — Evergreen Structured Knowledge Base (LLMs & Agents)
+## Phase 1 — Evergreen Structured Knowledge Base (LLMs & Agents) *(Complete)*
 **Goal:** Build the core, schema-validated plain-English benchmark encyclopedia and use-case playbook.
 
-- [ ] **JSON Schemas & Validator (`schemas/`, `scripts/validate.py`):** Enforce schema integrity and cross-file ID references (`benchmark_id`, `category_id`, `source_id`, `use_case_id`).
-- [ ] **Source Registry (`data/sources/`):** Structured YAML files for ~12–15 Tier 1 & Tier 2 sources (Artificial Analysis, Epoch AI, Arena.ai, DesignArena, LiveBench, Scale SEAL, Vals AI, SWE-bench, Terminal-Bench, OSWorld, Sierra/TAU-bench, METR, ARC Prize, CAIS, EQ-Bench).
-- [ ] **Category Registry (`data/categories/categories.yaml`):** All 11 Phase 1 capability categories + Phase 2 placeholders.
-- [ ] **Plain-English Benchmark Catalog (`data/benchmarks/`):** ~30–35 deeply researched YAML files covering all anchor Phase 1 evals plus a `retired/` or `status: retired` set for the "Don't Be Fooled" watchlist.
-- [ ] **Use-Case Playbook Data (`data/use-cases/`):** Structured YAML for all 18 Phase 1 use cases with primary/secondary/ignore evals and priorities across the 5 practical dimensions.
-- [ ] **Markdown Generator (`scripts/render_guides.py`):** Auto-generate clean, always-in-sync Markdown guides in `guides/` (`benchmarks-cheat-sheet.md`, `use-case-playbook.md`, `retired-evals.md`) directly from `data/`.
+- [x] **JSON Schemas & Validator (`schemas/`, `scripts/validate.py`):** Enforce schema integrity and cross-file ID references (`benchmark_id`, `category_id`, `source_id`, `use_case_id`).
+- [x] **Source Registry (`data/sources/`):** Structured YAML files for 25 Tier 1, companion, and Tier 2/3 sources (Artificial Analysis, Epoch AI, Arena.ai, Slopalytics, DesignArena, LiveBench, Scale SEAL, Vals AI, SWE-bench, DeepSWE, MaxxBench, SyntaxBench, Terminal-Bench, OSWorld, Sierra/TAU-bench, METR, ARC Prize, CAIS, EQ-Bench, etc.).
+- [x] **Category Registry (`data/categories/categories.yaml`):** All 11 Phase 1 capability categories + 4 Phase 2 placeholders.
+- [x] **Plain-English Benchmark Catalog (`data/benchmarks/`):** 47 deeply researched YAML files (39 active/approaching-ceiling + 8 saturated/retired watchlist).
+- [x] **Use-Case Playbook Data (`data/use-cases/`):** Structured YAML for all 18 Phase 1 use cases with primary/secondary/ignore evals and priorities across the 5 practical dimensions.
+- [x] **Markdown Generator (`scripts/render_guides.py`):** Auto-generates 4 always-in-sync Markdown guides in `guides/` directly from `data/`.
 
 ---
 
-## Phase 2 — Model Intake Baseline & Optional Data Sync
+## Phase 2 — Model Intake Baseline & Optional Data Sync *(Complete)*
 **Goal:** Put the framework to work on real current models and make updates low-effort.
 
-- [ ] **Baseline Frontier & Open-Weight Cohort (`data/models/`):** Create verified Model Intake Cards for a core reference set of current leading models (frontier closed models + top open-weights models) so every Phase 1 use case has concrete model placements.
-- [ ] **Use-Case Recommendation Matrix:** Auto-render a *"Current Best / Strong Value / Open-Weight Pick per Use Case"* table from `data/models/` + `data/use-cases/`.
-- [ ] **Semi-Automated Data Sync (`scripts/sync/`):**
-  - Optional **Artificial Analysis API v2** connector (syncs Intelligence Index, pricing, speed/TTFT, context).
-  - Optional **Epoch AI CC-BY CSV** importer (syncs standardized FrontierMath, GPQA, ARC-AGI, SWE-bench scores).
-- [ ] **Intake Helper Script / AI Skill:** Small script or prompt workflow to scaffold a new `data/models/<YYYY-MM>/<model-id>.yaml` card quickly when a new model launches.
+- [x] **Baseline Frontier & Open-Weight Cohort (`data/models/2026-12/`):** Verified Model Intake Cards for 8 leading Dec 2026 models (5 proprietary + 3 open-weights: `gpt-6-3-astra`, `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `gemini-4-neon`, `kimi-k3-1-pro`, `deepseek-v4-1-flash`, `qwen3-8-27b`).
+- [x] **Use-Case Recommendation Matrix (`guides/use-case-recommendations.md` & `guides/model-intake-cards.md`):** Auto-rendered *"Current Best / Strong Value / Open-Weight Pick per Use Case"* table from `data/models/` + `data/use-cases/`.
+- [x] **Semi-Automated Data Sync (`scripts/sync/`):**
+  - **Epoch AI CC-BY CSV** importer (`scripts/sync/epoch_ai.py`) — verified live (3,743 rows cached).
+  - **Artificial Analysis API v2** connector (`scripts/sync/artificial_analysis.py`) — ready to run with `AA_API_KEY`.
+- [x] **Intake Scaffolder (`scripts/new_model_intake.py`):** CLI script to scaffold a schema-valid `data/models/<YYYY-MM>/<model-id>.yaml` card in seconds whenever a new model launches.
 
 ---
 
-## Phase 3 — Multimodal Expansion & Interactive Interface
+## Phase 3 — Multimodal Expansion & Interactive Interface *(Complete)*
 **Goal:** Expand modalities and turn the structured dataset into an interactive experience.
 
-- [ ] **Phase 2 Modality Expansion:** Add standalone generative media categories, benchmarks, and use cases:
-  - Image Generation & Image Editing (`AA-Image`, Arena Image)
-  - Video Generation & Video Editing (`AA-Video`, Arena Video)
-  - Audio: STT, TTS, and Real-Time Speech-to-Speech Voice Agents
-  - Native 3D Asset / Mesh / World Generation
-- [ ] **Interactive Frontend / Explorer (Optional):** Lightweight static web app (e.g., Astro / Vite / Next.js) reading directly from `data/` allowing users to:
-  - Click a **Use Case** → see plain-English evals + ranked models filtered by cost, speed, open-weights, or hallucination tolerance.
-  - Click any **Benchmark** → read the 60-second plain-English explainer + caveats.
-  - Compare 2–3 models head-to-head across specific tasks rather than a single global score.
+- [x] **Phase 2 Modality Expansion (`data/benchmarks/`, `data/use-cases/`):** Added 11 standalone generative media & native 3D benchmarks and 6 use cases covering:
+  - Image Generation & Image Editing (`aa-image-t2i`, `aa-image-editing`, `arena-image-gen`)
+  - Video Generation & Video Editing (`aa-video-t2v`, `aa-video-i2v`, `arena-video`)
+  - Audio: STT, TTS, and Real-Time Speech-to-Speech Voice Agents (`aa-stt`, `aa-tts`, `aa-voice-agents`)
+  - Native 3D Asset / Mesh & World Generation (`arena-3d-gen`, `world-models-spatial`)
+- [x] **Interactive Static Web Explorer (`scripts/build_web.py` → `dist/index.html`):** Zero-dependency static site compiled directly from `data/` with live Use-Case Finder, Plain-English Benchmark Decoder, Dec 2026 Model Cohort + Terminal-Bench 4.1 Pareto chart, and Don't Be Fooled checklist, gated by `lighthouserc.json`.
 
 ---
 

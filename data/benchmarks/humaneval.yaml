@@ -1,0 +1,37 @@
+id: humaneval
+name: HumanEval / MBPP
+aliases:
+- HumanEval+
+- MBPP
+current_version: '1.0'
+phase: 1
+category_ids:
+- coding
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Tiny, single-function Python puzzles memorized by virtually every modern model — useless
+    for judging real software engineering.
+  how_it_works: Completes isolated 10–30 line Python functions from docstrings and runs basic unit assertions.
+  high_score_means: The model knows basic Python syntax; says nothing about multi-file repos or debugging.
+  does_not_measure: Real codebase navigation, diffs, DevOps, or architecture.
+quality_signals:
+  status: retired
+  grading_method: execution
+  contamination_risk: high
+  scaffolding_sensitivity: low
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Saturated and heavily contaminated across pretraining corpora.
+caveats:
+- Ignore HumanEval on modern model cards; check FrontierCode 2.0, SWE-bench Pro, Aider Polyglot, and LiveCodeBench.
+pair_with: []
+replaced_by:
+- frontiercode-2
+- swe-bench-pro
+- aider-polyglot
+- livecodebench
+last_reviewed: '2026-12-19'

@@ -1,0 +1,38 @@
+id: aa-video-i2v
+name: AA-Video-I2V (Image-to-Video Arena)
+aliases:
+- Artificial Analysis Video I2V
+current_version: Live
+phase: 2
+category_ids:
+- media-video
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Tests how faithfully a video model animates a starting still image without distorting the
+    subject, product, or character.
+  how_it_works: Models receive the same input keyframe image plus a motion prompt and are blindly voted
+    on for subject preservation, motion realism, and camera control.
+  high_score_means: Production-usable ad/product/storyboard animation where your starting asset stays
+    recognizable from frame 1 to the end.
+  does_not_measure: Pure text-to-video ideation from scratch.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: High-signal production benchmark since most real video workflows start from an approved
+  keyframe.
+caveats:
+- Check resolution limits, aspect-ratio support (9:16 vs 16:9), and native audio sync separately.
+pair_with:
+- aa-video-t2v
+- arena-video
+replaces_legacy: []
+last_reviewed: '2026-12-19'

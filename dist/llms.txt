@@ -1,0 +1,10 @@
+# Evals in Plain English
+
+> Plain-English AI benchmark decoder covering 58 benchmarks (50 active, 8 retired), 15 capability categories, 24 builder use cases, and 8 Dec 2026 baseline models.
+
+## Core Guides
+- Use-Case Recommendations: guides/use-case-recommendations.md
+- Model Intake Cards: guides/model-intake-cards.md
+- Benchmarks Cheat Sheet: guides/benchmarks-cheat-sheet.md
+- Use-Case Playbook: guides/use-case-playbook.md
+- Retired & Saturated Watchlist: guides/retired-evals.md

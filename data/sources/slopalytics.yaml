@@ -1,0 +1,19 @@
+id: slopalytics
+name: Slopalytics
+url: https://slopalytics.com/
+tier: tier_1_companion
+modalities:
+- llm
+- agents
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Interactive Pareto-frontier dashboard layered on Artificial Analysis scores plus real-world coding
+    telemetry.
+strengths:
+- Makes Intelligence vs. cost-per-task and time-per-task Pareto frontiers immediately obvious.
+- Combines benchmark numbers with real-world developer usage telemetry (e.g., T3 Code).
+caveats:
+- Visualization and telemetry layer rather than an independent benchmark runner — do not double-count
+  alongside Artificial Analysis.

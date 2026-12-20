@@ -1,0 +1,24 @@
+id: epoch-ai
+name: Epoch AI Benchmarking Hub
+url: https://epoch.ai/benchmarks
+secondary_urls:
+- label: Open Models CSV
+  url: https://epoch.ai/data/all_ai_models.csv
+- label: OpenAI & FrontierMath Disclosure
+  url: https://epoch.ai/blog/openai-and-frontiermath
+tier: tier_1_hub
+modalities:
+- llm
+- agents
+data_access:
+  type: open_csv
+  endpoint: https://epoch.ai/data/all_ai_models.csv
+  license: cc_by
+  notes: Open CC-BY CSV downloads plus official epochai Python client; separates internal runs from external
+    reports.
+strengths:
+- Rigorous standardized independent runs (Epoch Capabilities Index) under open CC-BY data.
+- Clearly distinguishes internal evaluations from lab-reported numbers.
+caveats:
+- Focused on frontier science, math, and macro trends rather than everyday UX, tone, or UI aesthetics.
+- Watch funding/early-access disclosures (e.g., OpenAI's funding and access to FrontierMath).

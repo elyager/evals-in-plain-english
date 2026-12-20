@@ -1,0 +1,16 @@
+id: cais
+name: Center for AI Safety (CAIS)
+url: https://agi.safe.ai/
+tier: tier_2_specialist
+modalities:
+- llm
+- vision
+data_access:
+  type: manual_only
+  endpoint: null
+  license: mit
+  notes: Co-created Humanity's Last Exam (HLE) with Scale AI.
+strengths:
+- Provides extreme academic/research headroom across 100+ disciplines where older Q&A benchmarks saturated.
+caveats:
+- Very niche academic trivia does not always predict practical engineering or product-building usefulness.

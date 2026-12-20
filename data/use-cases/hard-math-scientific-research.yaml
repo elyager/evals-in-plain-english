@@ -1,0 +1,37 @@
+id: hard-math-scientific-research
+name: Hard Math, Algorithms & Scientific Research
+phase: 1
+category_ids:
+- reasoning-and-science
+user_intent_examples:
+- Derive mathematical proofs, optimize complex algorithms, or verify physics/chemistry models
+- Run computational science scripts and interpret technical research papers
+benchmarks:
+  primary:
+  - benchmark_id: frontier-math
+    why: Tests research-grade mathematical reasoning well beyond textbook problems.
+  - benchmark_id: hle-diamond
+    why: High-headroom PhD/research-frontier stress test across STEM disciplines.
+  - benchmark_id: critpt-v2
+    why: Private hard scientific subset combining reasoning with code execution.
+  secondary:
+  - benchmark_id: terminal-bench-science
+    why: Essential when scientific research requires running real code/simulations in a shell.
+  - benchmark_id: gpqa-diamond
+    why: Useful baseline STEM check, though approaching ceiling at the top.
+  ignore:
+  - benchmark_id: gsm8k
+    why: Solved by tiny models; zero frontier math signal.
+  - benchmark_id: mmlu
+    why: Saturated and contaminated general trivia.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: low
+  speed_and_latency: low
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Use maximum reasoning effort and code-execution tools — waiting 2–5 minutes is worth it when accuracy
+  is everything.
+- Check whether FrontierMath or HLE scores were run with Python tools enabled so you compare apples to
+  apples.

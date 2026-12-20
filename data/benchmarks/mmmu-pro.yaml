@@ -1,0 +1,40 @@
+id: mmmu-pro
+name: MMMU-Pro
+aliases:
+- MMMU Pro
+current_version: Pro
+phase: 1
+category_ids:
+- vision-understanding
+source_id: mmmu-org
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://mmmu-benchmark.github.io/
+repo_url: null
+plain_english:
+  one_liner: Strict vision-understanding benchmark that strips out text-only shortcuts so models actually
+    have to read diagrams, charts, and screenshots.
+  how_it_works: Upgrades original MMMU by removing questions solvable without the image, expanding choices
+    from 4 to 10, and rendering questions directly inside images/screenshots.
+  high_score_means: Reliable visual decoding of engineering schematics, dense charts, scientific plots,
+    and UI screenshots.
+  does_not_measure: Image generation, desktop clicking/grounding accuracy, or creative writing.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Significantly harder and cleaner than original MMMU.
+caveats:
+- Multiple-choice academic format doesn't measure pixel-accurate GUI click coordinates (use OSWorld 2.0
+  for that).
+pair_with:
+- gdp-pdf
+- arena-vision
+- arena-image-to-webdev
+replaces_legacy:
+- mmmu-original
+last_reviewed: '2026-12-19'

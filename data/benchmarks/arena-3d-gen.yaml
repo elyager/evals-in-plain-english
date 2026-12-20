@@ -1,0 +1,39 @@
+id: arena-3d-gen
+name: Arena 3D Generations
+aliases:
+- LMArena 3D
+current_version: Live
+phase: 2
+category_ids:
+- media-native-3d
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Blind human preference arena ranking AI models that generate 3D assets, geometry, and interactive
+    3D scenes.
+  how_it_works: Users prompt models for 3D objects or scenes, orbit and inspect two anonymous rendered
+    3D outputs side-by-side, and vote on geometry quality, textures, and prompt match.
+  high_score_means: Clean 360-degree geometry, coherent textures, and far fewer melted back-faces or floating
+    parts.
+  does_not_measure: Production game-engine topology cleanliness (quad count, UV unwrapping, rigging) —
+    inspect exported meshes directly.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic blind 3D arena; complements code-focused AA-3D and DesignArena 3D.
+caveats:
+- Visual orbit beauty does not guarantee clean exportable mesh topology for Blender/Unity/Unreal.
+pair_with:
+- aa-3d
+- designarena-3d-gamedev
+- spatial-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

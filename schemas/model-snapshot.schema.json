@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evals-in-plain-english.local/schemas/model-snapshot.schema.json",
+  "title": "ModelIntakeSnapshot",
+  "type": "object",
+  "required": [
+    "id",
+    "display_name",
+    "provider",
+    "release_date",
+    "intake_date",
+    "verification_status",
+    "practical_profile",
+    "scores",
+    "use_case_placement"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "display_name": { "type": "string", "minLength": 2 },
+    "provider": { "type": "string", "minLength": 2 },
+    "release_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "intake_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "verification_status": {
+      "type": "string",
+      "enum": ["day0_self_reported", "partially_verified", "independently_verified"]
+    },
+    "practical_profile": {
+      "type": "object",
+      "required": ["open_weights", "cost", "speed", "effective_context", "reliability_and_hallucination"],
+      "additionalProperties": false,
+      "properties": {
+        "open_weights": {
+          "type": "object",
+          "required": ["available", "license", "local_hardware_tier"],
+          "properties": {
+            "available": { "type": "boolean" },
+            "license": {
+              "type": "string",
+              "enum": ["apache_2", "mit", "open_weights_custom", "proprietary"]
+            },
+            "params_total_b": { "type": ["number", "null"] },
+            "params_active_b": { "type": ["number", "null"] },
+            "local_hardware_tier": {
+              "type": "string",
+              "enum": ["laptop_16gb", "workstation_64gb", "single_gpu_24gb", "multi_gpu", "cloud_only"]
+            }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "required": ["cost_per_task_tier"],
+          "properties": {
+            "input_per_1m_usd": { "type": ["number", "null"] },
+            "output_per_1m_usd": { "type": ["number", "null"] },
+            "cached_input_per_1m_usd": { "type": ["number", "null"] },
+            "cost_per_task_tier": {
+              "type": "string",
+              "enum": ["ultra_low", "low", "medium", "high", "premium"]
+            }
+          }
+        },
+        "speed": {
+          "type": "object",
+          "required": ["reasoning_wait_profile"],
+          "properties": {
+            "tokens_per_sec": { "type": ["number", "null"] },
+            "ttft_seconds": { "type": ["number", "null"] },
+            "reasoning_wait_profile": {
+              "type": "string",
+              "enum": ["instant", "fast", "configurable", "slow_deep"]
+            }
+          }
+        },
+        "effective_context": {
+          "type": "object",
+          "required": ["advertised_tokens", "reliable_recall_tier"],
+          "properties": {
+            "advertised_tokens": { "type": "integer", "minimum": 1024 },
+            "reliable_recall_tier": { "type": "string", "enum": ["high", "medium", "low", "unknown"] },
+            "notes": { "type": "string" }
+          }
+        },
+        "reliability_and_hallucination": {
+          "type": "object",
+          "required": ["hallucination_tier"],
+          "properties": {
+            "hallucination_tier": {
+              "type": "string",
+              "enum": ["very_low", "low", "medium", "high", "unknown"]
+            },
+            "consistency_notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["benchmark_id", "value", "unit", "source_tier", "source_id", "recorded_at"],
+        "properties": {
+          "benchmark_id": { "type": "string" },
+          "value": { "type": "number" },
+          "unit": {
+            "type": "string",
+            "enum": ["percent_pass", "elo", "index_points", "hours", "error_rate", "rubric_score"]
+          },
+          "source_tier": {
+            "type": "string",
+            "enum": ["tier_1_hub", "tier_1_companion", "tier_2_specialist", "tier_3_vendor"]
+          },
+          "source_id": { "type": "string" },
+          "effort_setting": { "type": ["string", "null"] },
+          "harness": { "type": ["string", "null"] },
+          "recorded_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "use_case_placement": {
+      "type": "object",
+      "required": ["excels_at", "weak_or_avoid_for", "summary_verdict"],
+      "properties": {
+        "excels_at": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["use_case_id", "tier", "rationale"],
+            "properties": {
+              "use_case_id": { "type": "string" },
+              "tier": {
+                "type": "string",
+                "enum": ["best_in_class", "top_tier", "strong_value", "viable", "weak"]
+              },
+              "rationale": { "type": "string" }
+            }
+          }
+        },
+        "weak_or_avoid_for": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["use_case_id", "rationale"],
+            "properties": {
+              "use_case_id": { "type": "string" },
+              "rationale": { "type": "string" }
+            }
+          }
+        },
+        "summary_verdict": { "type": "string" }
+      }
+    }
+  }
+}

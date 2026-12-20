@@ -1,0 +1,41 @@
+id: aider-polyglot
+name: Aider Polyglot
+aliases:
+- Aider Leaderboard
+current_version: Polyglot
+phase: 1
+category_ids:
+- coding
+source_id: aider
+tracked_by_hubs:
+- epoch-ai
+official_url: https://aider.chat/docs/leaderboards/
+repo_url: null
+plain_english:
+  one_liner: Tests how accurately a model edits existing code across 6 languages without mangling diffs
+    or syntax.
+  how_it_works: Runs 225 challenging coding exercises across C++, Go, Java, JavaScript, Python, and Rust
+    inside the Aider CLI harness, grading both test passage and clean diff/edit formatting alongside API
+    cost.
+  high_score_means: Low-friction IDE and pair-programming edits — fewer broken search/replace blocks and
+    strong multi-language fluency.
+  does_not_measure: Massive multi-service architecture design, server debugging, or UI aesthetics.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: medium
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Tasks are public Exercism-derived exercises, so monitor top scores for saturation over
+  time.
+caveats:
+- Exercises are self-contained rather than sprawling production monorepos.
+- Aider publishes exact API dollar cost per run — always check value alongside pass rate.
+pair_with:
+- frontiercode-2
+- arena-coding
+replaces_legacy:
+- humaneval
+last_reviewed: '2026-12-19'

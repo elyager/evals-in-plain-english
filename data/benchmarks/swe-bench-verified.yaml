@@ -1,0 +1,40 @@
+id: swe-bench-verified
+name: SWE-bench Verified
+aliases:
+- SWE-Verified
+current_version: 500-task
+phase: 1
+category_ids:
+- coding
+source_id: swe-bench-org
+tracked_by_hubs:
+- epoch-ai
+official_url: https://www.swebench.com/
+repo_url: null
+plain_english:
+  one_liner: Former gold-standard 500-issue GitHub coding benchmark — now retiring due to training contamination
+    and flawed tests.
+  how_it_works: Hand-curated 500 Python GitHub issues graded by repository unit tests; useful for ~18
+    months (Aug 2024 – Feb 2026) before saturation and leakage eroded its signal.
+  high_score_means: Basic table-stakes coding agent competence, but no longer reliably separates top frontier
+    models.
+  does_not_measure: Clean, uncontaminated long-horizon software engineering at the 2026 frontier.
+quality_signals:
+  status: retired
+  grading_method: execution
+  contamination_risk: high
+  scaffolding_sensitivity: high
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Lasted ~18 months. OpenAI officially stopped evaluating it in Feb 2026 after auditing
+  138 failures and finding ~60% had flawed tests or unclear specs plus public repo leakage.
+caveats:
+- Ignore 1–2% bragging rights on SWE-bench Verified in new launch blogs — look for FrontierCode 2.0, SWE-bench
+  Pro, Terminal-Bench, and MaxxBench instead.
+pair_with: []
+replaced_by:
+- frontiercode-2
+- swe-bench-pro
+- maxxbench
+last_reviewed: '2026-12-19'

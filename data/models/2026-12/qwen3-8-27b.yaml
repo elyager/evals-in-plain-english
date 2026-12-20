@@ -1,0 +1,50 @@
+id: qwen3-8-27b
+display_name: Qwen3.8-27B
+provider: Alibaba Cloud (Qwen)
+release_date: '2026-10-15'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: true
+    license: apache_2
+    params_total_b: 27.8
+    params_active_b: 27.8
+    local_hardware_tier: single_gpu_24gb
+  cost:
+    input_per_1m_usd: 0.18
+    output_per_1m_usd: 1.95
+    cached_input_per_1m_usd: null
+    cost_per_task_tier: ultra_low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: 1000000
+    reliable_recall_tier: medium
+    notes: 262k native context (extendable to 1M via YaRN); dense hybrid attention + Gated DeltaNet.
+  reliability_and_hallucination:
+    hallucination_tier: medium
+    consistency_notes: Punches well above its 27.8B weight class on SWE-bench Pro & Terminal-Bench, though
+      watch for long-horizon drop-offs vs. frontier models.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: private-local-self-hosted
+    tier: best_in_class
+    rationale: Clean Apache 2.0 27.8B dense multimodal model that fits on a single 24GB GPU (quantized)
+      or 64GB Mac Studio.
+  - use_case_id: reading-charts-diagrams-screenshots
+    tier: strong_value
+    rationale: Native vision/video multimodal input in a compact local-runnable footprint.
+  - use_case_id: interactive-pair-programming
+    tier: strong_value
+    rationale: Fast local autocomplete and coding edits with zero cloud data egress.
+  weak_or_avoid_for:
+  - use_case_id: hard-math-scientific-research
+    rationale: Compact 27B models cannot match trillion-parameter frontier reasoning depth.
+  - use_case_id: desktop-gui-computer-use
+    rationale: Long-horizon (>1h) GUI trajectories require frontier flagship models.
+  summary_verdict: Best Apache-2.0 single-workstation / single-GPU local model — multimodal, fast, and
+    genuinely useful for private local coding and document work.

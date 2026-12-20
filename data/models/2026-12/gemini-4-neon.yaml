@@ -1,0 +1,69 @@
+id: gemini-4-neon
+display_name: Gemini 4 Neon
+provider: Google DeepMind
+release_date: '2026-11-01'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: 3.0
+    output_per_1m_usd: 15.0
+    cached_input_per_1m_usd: null
+    cost_per_task_tier: medium
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: configurable
+  effective_context:
+    advertised_tokens: 1000000
+    reliable_recall_tier: high
+    notes: Native 1M multimodal context (text, images, dense PDFs, audio/video streams) with strong long-context
+      retention.
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Praised in real-world coding telemetry (overtook Codex in T3 Code) for unusually
+      clear root-cause diagnostics.
+scores:
+- benchmark_id: terminal-bench
+  value: 64.5
+  unit: percent_pass
+  source_tier: tier_2_specialist
+  source_id: terminal-bench-org
+  effort_setting: high
+  harness: Antigravity CLI
+  recorded_at: '2026-12-18'
+  notes: Terminal-Bench 4.1 score within the Gemini 4 Carbon/Neon band (61.2%–64.5%).
+use_case_placement:
+  excels_at:
+  - use_case_id: reading-charts-diagrams-screenshots
+    tier: best_in_class
+    rationale: Native multimodal architecture excels on dense charts, technical diagrams, and visual PDFs.
+  - use_case_id: massive-context-codebase-doc-chat
+    tier: best_in_class
+    rationale: Native 1M multimodal context with strong recall at mid-tier $3/$15 pricing.
+  - use_case_id: dense-pdfs-enterprise-knowledge-work
+    tier: top_tier
+    rationale: Strong visual PDF comprehension + low cost per task on multi-file bundles.
+  - use_case_id: design-mockup-to-code
+    tier: top_tier
+    rationale: Fast visual layout decoding and clean frontend code rendering.
+  - use_case_id: deep-web-research-synthesis
+    tier: best_in_class
+    rationale: Strong web-grounded synthesis and clear, structured technical explanations.
+  - use_case_id: multi-file-repo-coding
+    tier: strong_value
+    rationale: Strong cost-per-task Pareto balance (~61 AA Index at $3/$15) and clear debugging explanations.
+  - use_case_id: interactive-pair-programming
+    tier: top_tier
+    rationale: Clear root-cause diagnostics and strong developer adoption in T3 Code.
+  weak_or_avoid_for:
+  - use_case_id: private-local-self-hosted
+    rationale: Proprietary cloud-only model.
+  summary_verdict: Standout mid-tier ($3/$15) all-rounder for multimodal vision, 1M-token document/codebase
+    synthesis, web research, and clear technical debugging.

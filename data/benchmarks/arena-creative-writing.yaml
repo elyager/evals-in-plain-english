@@ -1,0 +1,37 @@
+id: arena-creative-writing
+name: Arena Creative Writing
+aliases:
+- LMArena Creative Writing
+current_version: Live
+phase: 1
+category_ids:
+- writing-and-eq
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Blind human taste test ranking which models people actually enjoy reading for stories, copywriting,
+    and stylistic writing.
+  how_it_works: Filters Arena human votes specifically to creative writing and stylistic generation prompts,
+    ranking models by Bradley-Terry Elo.
+  high_score_means: Engaging, readable prose that resonates with human readers.
+  does_not_measure: Strict factual accuracy, STEM reasoning, or coding reliability.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic user prompts keep style comparisons current.
+caveats:
+- Crowdsourced readers sometimes prefer dramatic or slightly verbose prose; check style-controlled rankings
+  too.
+pair_with:
+- eq-bench-writing
+- scale-seal
+replaces_legacy: []
+last_reviewed: '2026-12-19'

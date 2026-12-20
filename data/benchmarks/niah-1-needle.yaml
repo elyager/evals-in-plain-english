@@ -1,0 +1,36 @@
+id: niah-1-needle
+name: Basic 1-Needle NIAH
+aliases:
+- Needle in a Haystack
+current_version: 1-needle
+phase: 1
+category_ids:
+- long-context
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Old 'green heatmap' test that hides one obvious random sentence in a long essay — trivially
+    solved and misleading about real long-doc reasoning.
+  how_it_works: Pastes a single out-of-place fact into filler text and asks the model to repeat it back.
+  high_score_means: The context window doesn't completely crash, but says nothing about synthesizing or
+    disambiguating 50 real documents.
+  does_not_measure: Multi-needle disambiguation, cross-document synthesis, or dense PDF reasoning.
+quality_signals:
+  status: retired
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Nearly every modern model prints an all-green 100% heatmap on 1-needle NIAH while still
+  failing real multi-doc work.
+caveats:
+- Always look for MRCR v2 (8-needle) and AA-Briefcase instead of 1-needle NIAH heatmaps.
+pair_with: []
+replaced_by:
+- mrcr-v2
+- aa-briefcase
+last_reviewed: '2026-12-19'

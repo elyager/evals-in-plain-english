@@ -1,0 +1,37 @@
+id: automation-bench-aa
+name: AutomationBench-AA
+aliases:
+- AutomationBench
+current_version: '1.0'
+phase: 1
+category_ids:
+- tool-use-and-reliability
+- knowledge-work
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Measures how well an AI automates multi-step SaaS and business software workflows via tools
+    and APIs.
+  how_it_works: Part of Artificial Analysis Intelligence Index v5's Knowledge Work pillar (5% weight),
+    evaluating end-to-end SaaS automation sequences and state verification.
+  high_score_means: Dependable back-office workflow automation across CRM, ticketing, docs, and SaaS APIs.
+  does_not_measure: Low-level systems programming, 3D graphics, or creative writing.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Maintained privately by Artificial Analysis inside Intelligence Index v5.
+caveats:
+- Private suite; pair with open TAU-bench pass^k scores for deeper consistency visibility.
+pair_with:
+- tau-bench
+- aa-briefcase
+replaces_legacy: []
+last_reviewed: '2026-12-19'

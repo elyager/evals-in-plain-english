@@ -1,0 +1,42 @@
+id: livebench
+name: LiveBench
+aliases:
+- LiveBench Reasoning
+- LiveBench IF
+current_version: Live
+phase: 1
+category_ids:
+- reasoning-and-science
+- coding
+- writing-and-eq
+source_id: livebench
+tracked_by_hubs:
+- livebench
+official_url: https://livebench.ai/
+repo_url: null
+plain_english:
+  one_liner: Monthly-refreshed, contamination-free benchmark covering reasoning, coding, math, data analysis,
+    and strict instruction following.
+  how_it_works: Continuously mints brand-new questions from recent papers, news, and procedural generators,
+    graded automatically with objective ground truth (no LLM judge).
+  high_score_means: Honest out-of-distribution capability and strict formatting/constraint adherence without
+    leaning on memorized test banks.
+  does_not_measure: Multi-hour autonomous coding agents or subjective creative prose beauty.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: index_points
+  higher_is_better: true
+half_life_notes: Rolling refresh cycle specifically counters the rapid decay of static public benchmarks.
+caveats:
+- Single-turn/short-horizon format doesn't test multi-step agent drift.
+pair_with:
+- arc-agi-2
+- scale-seal
+replaces_legacy:
+- mmlu
+- gsm8k
+last_reviewed: '2026-12-19'

@@ -1,0 +1,40 @@
+id: aa-omniscience
+name: AA-Omniscience v1.1
+aliases:
+- Artificial Analysis Omniscience
+current_version: '1.1'
+phase: 1
+category_ids:
+- search-and-factuality
+- tool-use-and-reliability
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Measures both factual knowledge accuracy AND whether a model admits 'I don't know' instead
+    of confidently hallucinating.
+  how_it_works: Splits scoring into factual accuracy (10% weight in AA v5) and non-hallucination calibration
+    (5% weight), penalizing confident wrong guesses while filtering out saturated public trivia.
+  high_score_means: Much lower hallucination risk — you can trust the model not to invent citations, API
+    flags, or fake facts when uncertain.
+  does_not_measure: Creative storytelling, visual design, or multi-file coding.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: index_points
+  higher_is_better: true
+half_life_notes: Actively maintained by Artificial Analysis with saturated items pruned out.
+caveats:
+- Look at the accuracy vs. hallucination breakdown separately — some models game non-hallucination by
+  over-refusing.
+pair_with:
+- simpleqa
+- browsecomp
+- tau-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

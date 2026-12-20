@@ -1,0 +1,15 @@
+id: livecodebench-org
+name: LiveCodeBench
+url: https://livecodebench.github.io/
+tier: tier_2_specialist
+modalities:
+- llm
+data_access:
+  type: github_json
+  endpoint: https://livecodebench.github.io/
+  license: mit
+  notes: Continuously updated competitive programming problems timestamped by release date.
+strengths:
+- Date-filtered evaluation windows reliably eliminate pretraining contamination.
+caveats:
+- Measures algorithmic puzzle solving, not multi-file architecture, UI taste, or terminal debugging.

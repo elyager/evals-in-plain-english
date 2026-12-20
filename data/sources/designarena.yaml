@@ -1,0 +1,18 @@
+id: designarena
+name: DesignArena (Intelligence)
+url: https://www.designarena.ai/
+tier: tier_2_specialist
+modalities:
+- llm
+- agents
+- 3d
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Blind tournament Elo arena for frontend websites, UI components, data viz, browser games, and
+    Three.js 3D.
+strengths:
+- Evaluates rendered interactive outputs with real human taste rather than brittle DOM assertions.
+caveats:
+- Focuses on single-file or self-contained frontends/3D scenes rather than production backend codebases.

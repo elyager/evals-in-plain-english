@@ -1,0 +1,40 @@
+id: scale-seal
+name: Scale SEAL Leaderboards
+aliases:
+- SEAL
+current_version: Live
+phase: 1
+category_ids:
+- reasoning-and-science
+- writing-and-eq
+- search-and-factuality
+source_id: scale-seal
+tracked_by_hubs:
+- scale-seal
+official_url: https://labs.scale.com/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Private, expert-graded benchmark suite testing instruction following, multi-turn robustness,
+    and specialist reasoning on hidden prompts.
+  how_it_works: Vetted human domain experts write and grade private evaluation prompts that never appear
+    on the public web, covering multi-turn chat, coding, reasoning, and instruction following.
+  high_score_means: Strong real-world reliability on complex, nuanced instructions without training-data
+    leakage.
+  does_not_measure: Open-source reproducibility — outsiders cannot inspect individual prompts.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: index_points
+  higher_is_better: true
+half_life_notes: Private held-out design gives it a longer useful life than public static test sets.
+caveats:
+- Closed prompts require trusting Scale's internal auditing and grading consistency.
+pair_with:
+- livebench
+- aa-omniscience
+replaces_legacy:
+- mmlu
+last_reviewed: '2026-12-19'

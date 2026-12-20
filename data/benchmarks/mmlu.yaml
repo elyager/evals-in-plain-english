@@ -1,0 +1,36 @@
+id: mmlu
+name: MMLU (Original)
+aliases:
+- Massive Multitask Language Understanding
+current_version: '1.0'
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Classic 57-subject multiple-choice exam — now completely saturated and heavily leaked into
+    web training data.
+  how_it_works: Multiple-choice high-school to undergrad trivia across 57 subjects.
+  high_score_means: Almost nothing for modern frontier models (even small models score high); treat as
+    marketing filler.
+  does_not_measure: Frontier reasoning, coding, tool use, or real-world usefulness.
+quality_signals:
+  status: retired
+  grading_method: exact_match
+  contamination_risk: high
+  scaffolding_sensitivity: low
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Fully retired for frontier comparison; replace with HLE-Diamond, GPQA Diamond, and LiveBench.
+caveats:
+- If a launch blog leads with original MMLU, treat it as a red flag.
+pair_with: []
+replaced_by:
+- hle-diamond
+- gpqa-diamond
+- livebench
+last_reviewed: '2026-12-19'

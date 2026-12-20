@@ -1,0 +1,36 @@
+id: aa-video-t2v
+name: AA-Video-T2V (Text-to-Video Arena)
+aliases:
+- Artificial Analysis Video T2V
+current_version: Live
+phase: 2
+category_ids:
+- media-video
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Blind pairwise comparison of text-to-video models on motion physics, temporal stability,
+    prompt adherence, and native audio sync.
+  how_it_works: Models generate video clips from identical text prompts and are ranked by blind human
+    preference alongside cost per second of video and render time.
+  high_score_means: Smooth, physically believable motion, coherent camera work, and fewer morphing artifacts.
+  does_not_measure: Animating a specific starting keyframe image or editing existing footage.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Continuously updated as video models add native audio, longer clips, and better physics.
+caveats:
+- Short 5–10s clips can hide long-shot character drift; check cost per generated second carefully.
+pair_with:
+- aa-video-i2v
+- arena-video
+replaces_legacy: []
+last_reviewed: '2026-12-19'

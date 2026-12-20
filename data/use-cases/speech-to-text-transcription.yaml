@@ -1,0 +1,28 @@
+id: speech-to-text-transcription
+name: High-Accuracy Speech-to-Text & Live Transcription
+phase: 2
+category_ids:
+- media-audio-voice
+user_intent_examples:
+- Transcribe meetings, podcasts, or multilingual customer calls with minimal word errors
+- Stream low-latency live captions into a real-time voice agent
+benchmarks:
+  primary:
+  - benchmark_id: aa-stt
+    why: Directly compares objective Word Error Rate (WER, lower is better), streaming support, speed,
+      and cost per audio hour.
+  secondary:
+  - benchmark_id: aa-voice-agents
+    why: Important if STT feeds a real-time conversational voice loop.
+  ignore:
+  - benchmark_id: aa-tts
+    why: Voice generation quality is unrelated to speech recognition accuracy.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: critical
+  open_weights_availability: high
+  effective_context: low
+selection_rules_plain_english:
+- Look for the lowest Word Error Rate (WER) on your specific language/accent and audio noise profile.
+- For live voice bots, streaming latency and endpointing accuracy matter more than 0.3% offline WER differences.

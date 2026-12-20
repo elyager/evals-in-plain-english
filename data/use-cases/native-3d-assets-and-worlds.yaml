@@ -1,0 +1,34 @@
+id: native-3d-assets-and-worlds
+name: Native 3D Mesh/Asset & Explorable World Generation
+phase: 2
+category_ids:
+- media-native-3d
+user_intent_examples:
+- Generate a textured 3D product/character mesh (.glb/.obj) for Blender, Unity, or AR
+- Create a persistent, explorable 3D virtual environment from a prompt or reference image
+benchmarks:
+  primary:
+  - benchmark_id: arena-3d-gen
+    why: Blind 360-degree human preference arena for generated 3D assets and scenes.
+  - benchmark_id: world-models-spatial
+    why: Tracks loop-closure and geometric persistence in explorable 3D world models.
+  secondary:
+  - benchmark_id: aa-3d
+    why: Compare against code-generated Three.js 3D if you want programmable web scenes instead of static
+      meshes.
+  - benchmark_id: spatial-bench
+    why: Checks foundational 3D geometric reasoning.
+  ignore:
+  - benchmark_id: aa-image-t2i
+    why: A great 2D image does not guarantee clean 360-degree 3D geometry or usable mesh topology.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: medium
+  speed_and_latency: medium
+  open_weights_availability: medium
+  effective_context: low
+selection_rules_plain_english:
+- Decide first whether you need exportable 3D meshes/splats (Phase 2 native 3D) or programmable interactive
+  Three.js code (Phase 1 AA-3D / DesignArena 3D).
+- Always inspect back-faces, polygon count, and UV maps in Blender/Unity before adopting a 3D generator
+  in production.

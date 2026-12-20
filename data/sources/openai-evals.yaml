@@ -1,0 +1,18 @@
+id: openai-evals
+name: OpenAI Open Evals & Research
+url: https://openai.com/
+tier: tier_3_vendor
+modalities:
+- llm
+- agents
+data_access:
+  type: github_json
+  endpoint: https://openai.com/
+  license: mit
+  notes: Published open evaluation datasets widely adopted by independent hubs (BrowseComp, SimpleQA,
+    MRCR v2).
+strengths:
+- Created widely adopted open eval suites for web browsing (BrowseComp), factuality (SimpleQA), and long-context
+  multi-needle recall (MRCR v2).
+caveats:
+- Self-reported launch scores from any vendor must be tagged Tier 3 until independently reproduced.

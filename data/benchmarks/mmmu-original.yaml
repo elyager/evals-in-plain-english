@@ -1,0 +1,33 @@
+id: mmmu-original
+name: MMMU (Original)
+aliases:
+- MMMU
+current_version: '1.0'
+phase: 1
+category_ids:
+- vision-understanding
+source_id: mmmu-org
+tracked_by_hubs: []
+official_url: https://mmmu-benchmark.github.io/
+repo_url: null
+plain_english:
+  one_liner: Original multimodal college exam where many questions could be guessed from text alone without
+    actually understanding the image.
+  how_it_works: 4-choice college-level multimodal questions paired with images/diagrams.
+  high_score_means: Blends text memorization with basic vision; weaker signal than MMMU-Pro.
+  does_not_measure: Pure visual-only comprehension without text hints.
+quality_signals:
+  status: saturated
+  grading_method: exact_match
+  contamination_risk: high
+  scaffolding_sensitivity: low
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Superseded by MMMU-Pro (10 choices, vision-only filtering).
+caveats:
+- Prefer MMMU-Pro and GDP.pdf whenever available.
+pair_with: []
+replaced_by:
+- mmmu-pro
+last_reviewed: '2026-12-19'

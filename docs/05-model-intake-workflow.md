@@ -4,11 +4,11 @@ One of the primary goals of **Evals in Plain English** is answering a single rec
 
 > *"Model X just launched. Which benchmarks should I actually look at, what marketing tricks should I ignore, and which specific use cases should I consider switching it into?"*
 
-This workflow standardizes model evaluation into a repeatable **15–30 minute process** with two clear stages: **Day 0 Triage** and **Independent Verification**.
+This workflow standardizes model evaluation into a repeatable **15–30 minute process** with three clear stages: **Day 0 Triage**, **Independent Verification**, and **Personal Blind Trial**.
 
 ---
 
-## 1. The Two-Stage Intake Process
+## 1. The Three-Stage Intake Process
 
 ```mermaid
 flowchart LR
@@ -16,13 +16,14 @@ flowchart LR
     B --> C["Spot Red Flags &<br/>Check 5 Practical Dimensions"]
     C --> D["Provisional Use-Case<br/>Placement"]
     D --> E["Stage 2: Day 3–14<br/>Independent Verification"]
-    E --> F["Check Tier 1 & Tier 2 Hubs<br/>(AA, Epoch, Arena, DesignArena, etc.)"]
-    F --> G["Final Placement Card<br/>(Keep / Switch / Watch)"]
+    E --> F["Shortlist 2–3 Finalists via<br/>Tier 1 & Tier 2 Hubs"]
+    F --> G["Stage 3: Personal Blind Trial<br/>(Saved Prompts & Failure Traces)"]
+    G --> H["Final Placement Card<br/>(Keep / Switch / Watch)"]
 ```
 
 ### Stage 1 — Day 0 Triage (Launch Day)
 On launch day, only the lab's announcement blog and model card exist. Create a provisional record (`verification_status: day0_self_reported`):
-1. **Extract only Tier 1/2-aligned benchmarks** from the launch table (e.g., *SWE-bench Verified/Pro*, *Terminal-Bench*, *GPQA Diamond*, *HLE*, *ARC-AGI-2*, *TAU-bench*, *OSWorld*, *MMMU-Pro*, *MRCR v2*, *SimpleQA*). Ignore retired/saturated filler (*MMLU*, *HumanEval*, *GSM8K*).
+1. **Extract only Tier 1/2-aligned benchmarks** from the launch table (e.g., *FrontierCode 2.0*, *SWE-bench Pro*, *Terminal-Bench*, *GPQA Diamond*, *HLE*, *ARC-AGI-2*, *TAU-bench*, *OSWorld 2.0*, *MMMU-Pro*, *MRCR v2*, *SimpleQA*). Ignore retired/saturated filler (*MMLU*, *HumanEval*, *GSM8K*, *SWE-bench Verified*).
 2. **Run the Marketing Red-Flag Check** (Section 2 below) and log any caveats directly on the score entries.
 3. **Fill in the 5 Practical Dimensions immediately:** pricing ($/1M in/out/cached), advertised context, open-weights license & parameter count, and early latency/reasoning-mode notes.
 4. **Assign provisional placements:** Identify 2–4 candidate use cases where the model *might* beat your current default — mark it `watch_until_verified`.
@@ -33,13 +34,19 @@ Wait until independent hubs run the model under standardized harnesses, then pro
 2. **Epoch AI Benchmarking Hub:** Check standardized runs on `FrontierMath`, `GPQA Diamond`, `ARC-AGI-2`, and software engineering tracks.
 3. **Human Preference & Creative/UI Arenas:** Check `Arena.ai` (Coding, WebDev, Image-to-WebDev, Vision, Search, Creative Writing, 3D) and `DesignArena` (Web/UI, Games, 3D).
 4. **Specialist Leaderboards:** Check `LiveBench` (anti-contamination sanity check), `Aider Polyglot` (code-editing friction), `EQ-Bench` (prose & emotional nuance), `TAU-bench` (`pass^k` reliability), and `OSWorld 2.0` (if computer-use capable).
-5. **Finalize Use-Case Placement:** Compare against your current incumbent per use case across capability *and* the 5 practical dimensions.
+5. **Shortlist & Update Placement:** Narrow each use case down to 2–3 finalists comparing capability *and* the 5 practical dimensions.
+
+### Stage 3 — Personal Blind Trial (Real-Work "Vibe" Verification)
+Public benchmarks narrow 20+ models down to a **shortlist of 2–3 finalists** — they cannot capture model *jaggedness*, communication clarity, or the exact quirks of your codebase and workflow:
+1. **Maintain a personal prompt bank:** Every time a model trips up on your real work, save the prompt and context as a reusable failure trace.
+2. **Test finalists blindly where possible:** Run the same saved prompts across your top 2–3 candidates (with the same harness/default settings you actually use) without staring at the model name.
+3. **Give it a few real days:** Watch for drift, silent regressions, over-eager side quests, or poor clarifying questions before replacing your daily driver.
 
 ---
 
 ## 2. The Marketing Red-Flag Checklist
 
-Before trusting any number from a launch blog post, check these six traps:
+Before trusting any number from a launch blog post, check these nine traps:
 
 | Red Flag | What Labs Do | What to Do Instead |
 | :--- | :--- | :--- |
@@ -48,7 +55,10 @@ Before trusting any number from a launch blog post, check these six traps:
 | **3. `pass@k` vs. `pass@1` / `pass^k`** | Show "best of 16 attempts" (`pass@16`) or cherry-picked majority vote instead of single-shot (`pass@1`) or consistent reliability (`pass^k`). | Flag non-`pass@1` scores explicitly; for agents, look at `pass^k` (TAU-bench). |
 | **4. Truncated Y-Axes & Selective Benchmarks** | Omit benchmarks where the model regressed (e.g., omit *AA-Omniscience* when hallucinations went up, or omit *DesignArena* when UI regressed). | Check our Use-Case Matrix for *missing* primary benchmarks — silence is itself a signal. |
 | **5. Advertised vs. Effective Context** | Headline "1M–2M context window!" with zero multi-needle retrieval data. | Look for *MRCR v2 (8-needle)* or *AA-Briefcase* scores at high token lengths before trusting huge contexts. |
-| **6. Retired Benchmark Padding** | Fill half the launch table with saturated evals (*MMLU*, *GSM8K*, *HumanEval*, *1-needle NIAH*). | Cross them off immediately using [03-taxonomy-and-use-cases.md §4](03-taxonomy-and-use-cases.md). |
+| **6. Retired Benchmark Padding** | Fill half the launch table with saturated evals (*MMLU*, *GSM8K*, *HumanEval*, *1-needle NIAH*, *SWE-bench Verified*). | Cross them off immediately using [03-taxonomy-and-use-cases.md §4](03-taxonomy-and-use-cases.md). |
+| **7. Benchmark Age / Half-Life & Benchmaxxing** | Cite an unrefreshed public benchmark (>6–12 months old) or small open-weight models claiming flagship parity that collapse in real multi-step work. | Check benchmark freshness and look for perturbation/anti-benchmaxxing tests like **MaxxBench** and dynamic arenas (**Arena.ai**). |
+| **8. Noise & Non-Monotonic Effort Scaling** | Trumpet a 1–2% lead on a small test set, or report scores where `medium` > `high` > `xhigh` < `max` erratically. | Treat 1–2% gaps on small suites as noise; erratic effort scaling signals a noisy benchmark rather than real capability gains. |
+| **9. Funding Conflicts & Pre-Release Variants** | Highlight scores on a benchmark funded/accessed by the lab, or a private chat-tuned variant different from the shipped weights. | Verify funding disclosures (e.g., FrontierMath) and confirm the benchmarked checkpoint matches the public API/weights you actually get. |
 
 ---
 
@@ -87,7 +97,7 @@ Every YAML file under `data/models/<YYYY-MM>/<model-id>.yaml` maps cleanly to th
 ## Key Verified Scores (By Category)
 | Category | Benchmark | Score | Source Tier | Effort / Harness | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Coding | SWE-bench Verified | — | — | — | — |
+| Coding | FrontierCode 2.0 / SWE-bench Pro | — | — | — | — |
 | Terminal | Terminal-Bench 4.1 | — | — | — | — |
 | Web & 3D | DesignArena / AA-3D | — | — | — | — |
 | Reasoning | HLE-Diamond / ARC-AGI-2 | — | — | — | — |

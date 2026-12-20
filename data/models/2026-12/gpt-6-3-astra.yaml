@@ -1,0 +1,87 @@
+id: gpt-6-3-astra
+display_name: GPT-6.3 Astra
+provider: OpenAI
+release_date: '2026-12-11'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: 8.0
+    output_per_1m_usd: 40.0
+    cached_input_per_1m_usd: 0.4
+    cost_per_task_tier: premium
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: slow_deep
+  effective_context:
+    advertised_tokens: 1050000
+    reliable_recall_tier: high
+    notes: 1.05M advertised context; long-context pricing tier applies above 272k tokens ($16/$60 per
+      1M).
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Strong AA-Omniscience & OSWorld 2.0 reliability; in real-world coding sessions
+      can occasionally go on long unrequested side quests if not scoped tightly.
+scores:
+- benchmark_id: terminal-bench
+  value: 68.18
+  unit: percent_pass
+  source_tier: tier_2_specialist
+  source_id: terminal-bench-org
+  effort_setting: max
+  harness: Codex
+  recorded_at: '2026-12-18'
+  notes: Terminal-Bench 4.1 resolution rate (67.3% standard evaluation).
+- benchmark_id: syntax-bench
+  value: 94.0
+  unit: rubric_score
+  source_tier: tier_2_specialist
+  source_id: syntax-fm
+  effort_setting: high
+  harness: Codex
+  recorded_at: '2026-12-18'
+  notes: 'Overall #1 on SyntaxBench; won blind web design, CSS animation, and DaVinci Resolve video-editing
+    tests.'
+use_case_placement:
+  excels_at:
+  - use_case_id: terminal-cli-devops
+    tier: best_in_class
+    rationale: 68.18% on Terminal-Bench 4.1 (Codex max) — top standalone model on hardened CLI tasks.
+  - use_case_id: hard-math-scientific-research
+    tier: best_in_class
+    rationale: Co-leads Artificial Analysis Intelligence Index v5.1 at max reasoning effort.
+  - use_case_id: novel-logic-edge-case-reasoning
+    tier: best_in_class
+    rationale: Top frontier reasoning with persistent extended-workflow mode.
+  - use_case_id: desktop-gui-computer-use
+    tier: best_in_class
+    rationale: Leads OSWorld 2.0 long-horizon desktop workflows alongside top Anthropic flagships.
+  - use_case_id: browser-automation-workflows
+    tier: top_tier
+    rationale: Strong long-horizon state tracking and tool reliability.
+  - use_case_id: high-stakes-factual-qa
+    tier: best_in_class
+    rationale: Strong non-hallucination calibration on AA-Omniscience.
+  - use_case_id: deep-web-research-synthesis
+    tier: top_tier
+    rationale: Strong multi-step synthesis and factual grounding.
+  - use_case_id: creative-writing-copy-eq
+    tier: top_tier
+    rationale: Ranks in the upper tier of EQ-Bench Creative Writing v3.
+  - use_case_id: multi-file-repo-coding
+    tier: top_tier
+    rationale: Elite raw capability, though keep tasks tightly scoped to prevent unrequested side quests.
+  weak_or_avoid_for:
+  - use_case_id: interactive-pair-programming
+    rationale: Premium $8/$40 pricing and deep reasoning wait times are overkill for quick inline edits.
+  - use_case_id: private-local-self-hosted
+    rationale: Proprietary cloud-only model.
+  summary_verdict: Maximum-firepower frontier model for hard reasoning, CLI/DevOps, computer use, and
+    high-stakes tasks; pair with a faster, cheaper model for rapid interactive edits.

@@ -1,0 +1,30 @@
+id: novel-logic-edge-case-reasoning
+name: Novel Problem Solving & Weird Edge-Case Logic
+phase: 1
+category_ids:
+- reasoning-and-science
+user_intent_examples:
+- Solve unfamiliar constraint-satisfaction or architectural logic problems with no template online
+- Spot subtle logical contradictions in complex specs or game rules
+benchmarks:
+  primary:
+  - benchmark_id: arc-agi-2
+    why: Directly tests fluid pattern induction where training-data memorization fails.
+  - benchmark_id: livebench
+    why: Continuously refreshed reasoning problems with objective grading and zero contamination.
+  secondary:
+  - benchmark_id: hle-diamond
+    why: Complements abstract puzzles with deep multi-step analytical rigor.
+  ignore:
+  - benchmark_id: mmlu
+    why: Rewards memorization rather than novel reasoning.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: medium
+  speed_and_latency: low
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Watch cost per task on ARC-AGI-2 — avoid models that only score high via astronomically expensive test-time
+  search.
+- Pair ARC-AGI-2 with LiveBench Reasoning to confirm generalization beyond visual grids.

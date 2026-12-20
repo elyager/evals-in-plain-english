@@ -1,0 +1,15 @@
+id: unlap
+name: unLAP (MaxxBench)
+url: https://unlap.ai/maxxbench/research/why-maxxbench/
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Research and evaluation suite testing whether coding models benchmaxxed on DeepSWE.
+strengths:
+- Perturbs public coding tasks (e.g., changing file names and details) to expose memorization and overfitting.
+caveats:
+- Specialized diagnostic benchmark rather than a broad multi-domain leaderboard.

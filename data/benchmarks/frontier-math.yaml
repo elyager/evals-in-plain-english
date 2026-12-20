@@ -1,0 +1,40 @@
+id: frontier-math
+name: FrontierMath
+aliases:
+- FrontierMath Tiers 1-4
+current_version: Tiers 1-4
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: epoch-ai
+tracked_by_hubs:
+- epoch-ai
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Research-grade original math problems created by professional mathematicians to test the
+    absolute ceiling of mathematical reasoning.
+  how_it_works: Models solve unpublished, multi-hour mathematics problems (split into Tiers 1–3 and ultra-hard
+    Tier 4) with automated exact verification.
+  high_score_means: Extraordinary formal symbolic reasoning, theorem-level deduction, and mathematical
+    proof/computation strength.
+  does_not_measure: Frontend design, everyday chat helpfulness, or messy software repo maintenance.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Held-out problem tiers (especially Tier 4) retain strong headroom.
+caveats:
+- 'Note funding/access history: OpenAI funded FrontierMath and had access to most Tier 1–3 problems/solutions
+  under a no-training agreement (see Epoch''s disclosure).'
+- Always check which tier (1–3 vs. Tier 4) and whether Python/code execution was enabled.
+pair_with:
+- hle-diamond
+- critpt-v2
+replaces_legacy:
+- gsm8k
+last_reviewed: '2026-12-19'

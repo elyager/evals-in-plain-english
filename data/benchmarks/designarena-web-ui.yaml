@@ -1,0 +1,36 @@
+id: designarena-web-ui
+name: DesignArena (Web & UI)
+aliases:
+- DesignArena HTML/Agentic
+current_version: Live
+phase: 1
+category_ids:
+- web-and-3d-code
+source_id: designarena
+tracked_by_hubs: []
+official_url: https://www.designarena.ai/
+repo_url: null
+plain_english:
+  one_liner: Blind head-to-head tournament judging which models build the best-looking, most functional
+    websites, UI components, and data visualizations.
+  how_it_works: Users prompt models to build rendered HTML/React frontends or interactive apps, view two
+    anonymous live previews side-by-side, and vote on the winner to compute Bradley-Terry Elo scores.
+  high_score_means: Clean visual hierarchy, tasteful typography/spacing, working interactive states, and
+    fewer ugly 'AI slop' default layouts.
+  does_not_measure: Backend database engineering, multi-file monorepo refactoring, or factual accuracy.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic human-prompted arena resists static saturation.
+caveats:
+- Measures self-contained frontend generation rather than maintaining a large existing design system.
+pair_with:
+- arena-webdev
+- syntax-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

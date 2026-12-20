@@ -1,0 +1,38 @@
+id: arena-image-to-webdev
+name: Arena Image-to-WebDev
+aliases:
+- Image-to-WebDev Arena
+current_version: Live
+phase: 1
+category_ids:
+- web-and-3d-code
+- vision-understanding
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Tests how accurately a model turns a UI screenshot or design mockup into working frontend
+    code.
+  how_it_works: Models receive an image of a webpage, app screen, or mockup and must write code that reproduces
+    its layout, styling, and interactive elements; humans blindly vote on the rendered results.
+  high_score_means: High-fidelity Figma/screenshot-to-code translation with accurate spacing, colors,
+    and responsive structure.
+  does_not_measure: Text-only reasoning, backend logic, or CLI operations.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic visual prompt stream keeps it fresh.
+caveats:
+- Measures visual reproduction fidelity, not accessibility or backend wiring.
+pair_with:
+- mmmu-pro
+- designarena-web-ui
+replaces_legacy: []
+last_reviewed: '2026-12-19'

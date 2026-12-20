@@ -1,0 +1,54 @@
+id: kimi-k3-1-pro
+display_name: Kimi K3.1 Pro
+provider: Moonshot AI
+release_date: '2026-11-10'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: true
+    license: open_weights_custom
+    params_total_b: 2800.0
+    params_active_b: 104.0
+    local_hardware_tier: multi_gpu
+  cost:
+    input_per_1m_usd: 2.0
+    output_per_1m_usd: 10.0
+    cached_input_per_1m_usd: 0.2
+    cost_per_task_tier: low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: configurable
+  effective_context:
+    advertised_tokens: 1048576
+    reliable_recall_tier: high
+    notes: 1M context window designed for multi-agent orchestration and massive document synthesis.
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Top open-weights leader on Artificial Analysis Intelligence Index and agentic coding
+      tracks.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: private-local-self-hosted
+    tier: best_in_class
+    rationale: '#1 open-weights flagship for multi-GPU/VPC clusters (check modified MIT commercial clause).'
+  - use_case_id: multi-file-repo-coding
+    tier: top_tier
+    rationale: Leads open-weights coding and agentic benchmarks at $2/$10 hosted.
+  - use_case_id: frontend-web-ui-design
+    tier: strong_value
+    rationale: Top open-weights model on WebDev leaderboards.
+  - use_case_id: massive-context-codebase-doc-chat
+    tier: strong_value
+    rationale: 1M context window with strong multi-document synthesis at open-weights economics.
+  - use_case_id: dense-pdfs-enterprise-knowledge-work
+    tier: strong_value
+    rationale: Strong multimodal + 1M context for private VPC document pipelines.
+  weak_or_avoid_for:
+  - use_case_id: interactive-pair-programming
+    rationale: 2.8T total / 104B active MoE cannot run on a single local workstation; use Qwen3.8-27B
+      locally or DeepSeek-V4.1 Flash for ultra-low API cost.
+  summary_verdict: The open-weights frontier ceiling for multi-GPU VPC deployments — competitive with
+    top proprietary models on coding, agents, WebDev, and 1M-context work.

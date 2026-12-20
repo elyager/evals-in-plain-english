@@ -1,0 +1,33 @@
+id: creative-writing-copy-eq
+name: Creative Writing, Copywriting, Nuanced Tone & EQ
+phase: 1
+category_ids:
+- writing-and-eq
+user_intent_examples:
+- Draft product storytelling, marketing copy, essays, or fiction that doesn't sound like generic AI slop
+- Handle sensitive human communication, coaching, or strict brand-voice editing
+benchmarks:
+  primary:
+  - benchmark_id: eq-bench-writing
+    why: Directly measures prose quality, narrative craft, cliché avoidance, and emotional/social nuance.
+  - benchmark_id: arena-creative-writing
+    why: Captures blind human reader preference on creative and stylistic writing.
+  secondary:
+  - benchmark_id: livebench
+    why: Instruction-following subset checks strict formatting, word-count, and structural constraints.
+  - benchmark_id: scale-seal
+    why: Tests multi-turn instruction adherence under nuanced prompts.
+  ignore:
+  - benchmark_id: frontier-math
+    why: Top STEM/reasoning models frequently write stiff, over-structured prose.
+  - benchmark_id: terminal-bench
+    why: CLI mastery has no relationship to writing voice or emotional intelligence.
+practical_priorities:
+  reliability_and_hallucination: medium
+  cost_per_task: medium
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Never pick a writing model off a STEM or coding index — use EQ-Bench v3 and Arena Creative Writing.
+- Do a blind 3-prompt brand-voice taste test yourself, because prose preference is deeply personal.

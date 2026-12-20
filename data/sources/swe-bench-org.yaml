@@ -1,0 +1,19 @@
+id: swe-bench-org
+name: SWE-bench (Princeton NLP)
+url: https://www.swebench.com/
+secondary_urls:
+- label: OpenAI SWE-bench Verified Audit
+  url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: github_json
+  endpoint: https://www.swebench.com/
+  license: mit
+  notes: Public leaderboards and evaluation harnesses for SWE-bench Verified, Pro, and Multilingual.
+strengths:
+- Pioneered real-repository issue resolution verified by real unit test suites.
+caveats:
+- Original SWE-bench Verified suffers from public GitHub contamination and flawed/ambiguous tests (OpenAI
+  dropped it in Feb 2026); prefer SWE-bench Pro or private equivalents.

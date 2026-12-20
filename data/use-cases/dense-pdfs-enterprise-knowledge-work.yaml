@@ -1,0 +1,34 @@
+id: dense-pdfs-enterprise-knowledge-work
+name: Analyzing Dense PDFs, Financial Reports & Multi-File Projects
+phase: 1
+category_ids:
+- knowledge-work
+- vision-understanding
+user_intent_examples:
+- Extract tables, footnotes, and insights from 10-K filings, contracts, or technical PDFs
+- Synthesize a folder of memos, spreadsheets, and emails into an executive deliverable
+benchmarks:
+  primary:
+  - benchmark_id: aa-briefcase
+    why: Tests multi-file, long-horizon knowledge work producing real memos and spreadsheets.
+  - benchmark_id: gdp-pdf
+    why: Directly grades dense multi-page PDF layout understanding and visual table parsing.
+  secondary:
+  - benchmark_id: vals-enterprise
+    why: High-signal vertical benchmarks for finance, legal, and regulated workflows.
+  - benchmark_id: mrcr-v2
+    why: Verifies recall doesn't collapse across long document bundles.
+  ignore:
+  - benchmark_id: niah-1-needle
+    why: Finding one random sentence doesn't test real document synthesis or table reading.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: medium
+  open_weights_availability: low
+  effective_context: critical
+selection_rules_plain_english:
+- Feed PDFs visually (page images) to top GDP.pdf + MMMU-Pro models rather than relying on lossy OCR when
+  tables/charts matter.
+- Check AA-Omniscience alongside AA-Briefcase so the model doesn't quietly invent numbers in financial
+  summaries.

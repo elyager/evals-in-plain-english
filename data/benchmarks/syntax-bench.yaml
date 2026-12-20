@@ -1,0 +1,42 @@
+id: syntax-bench
+name: SyntaxBench
+aliases:
+- Syntax Bench
+current_version: '1.0'
+phase: 1
+category_ids:
+- web-and-3d-code
+- terminal
+- coding
+source_id: syntax-fm
+tracked_by_hubs: []
+official_url: https://bench.syntax.fm
+repo_url: null
+plain_english:
+  one_liner: Practical developer benchmark pairing automated checks with blind human expert 'vibe' ratings
+    across web design, CLI tools, CSS animations, and video editing.
+  how_it_works: Runs 27 real-world tasks (>1,000 runs) across multiple harnesses (Claude Code, Codex,
+    Pi) and combines deterministic browser/CLI checks with blind 1–5 grading by experienced web devs and
+    editors.
+  high_score_means: Outputs that both pass functional checks AND actually look/feel good to experienced
+    developers.
+  does_not_measure: PhD science, pure competitive math, or enterprise finance workflows.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: medium
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: rubric_score
+  higher_is_better: true
+half_life_notes: Launched publicly in Dec 2026 — as Scott Tolinski noted, its public contamination half-life
+  starts immediately.
+caveats:
+- Small task count (27 tasks); single-run variance can be large (e.g., same model scored 1/5 and 5/5 across
+  different harnesses/runs).
+- Best used to see how harness + model combinations feel on real web/CLI work.
+pair_with:
+- designarena-web-ui
+- terminal-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

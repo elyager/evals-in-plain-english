@@ -1,0 +1,42 @@
+id: aa-briefcase
+name: AA-Briefcase v1.1
+aliases:
+- Artificial Analysis Briefcase
+current_version: '1.1'
+phase: 1
+category_ids:
+- knowledge-work
+- long-context
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Tests whether an AI agent can handle complex, multi-file knowledge work projects (thousands
+    of source files) and produce real memos or spreadsheets.
+  how_it_works: Gives an agent a realistic briefcase of linked documents, emails, and data files and asks
+    for multi-step professional deliverables, graded against detailed rubrics inside Artificial Analysis
+    v5 (15% weight).
+  high_score_means: Strong real-world analyst/PM/consultant synthesis across messy corporate document
+    dumps.
+  does_not_measure: Low-level systems coding, 3D rendering, or ultra-low-latency chat.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Proprietary held-out benchmark anchored in Artificial Analysis Intelligence Index v5.
+caveats:
+- Multi-file agent runs can consume large token budgets — check cost per task alongside score.
+pair_with:
+- gdp-pdf
+- mrcr-v2
+- vals-enterprise
+replaces_legacy:
+- niah-1-needle
+- gaia-baseline
+last_reviewed: '2026-12-19'

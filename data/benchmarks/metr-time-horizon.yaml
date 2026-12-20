@@ -1,0 +1,38 @@
+id: metr-time-horizon
+name: METR Time-Horizon Evals
+aliases:
+- METR Autonomy Horizon
+current_version: Live
+phase: 1
+category_ids:
+- computer-use
+- coding
+source_id: metr
+tracked_by_hubs: []
+official_url: https://metr.org/
+repo_url: null
+plain_english:
+  one_liner: Measures how long a task (in human-equivalent hours) an autonomous AI agent can complete
+    end-to-end without getting lost.
+  how_it_works: Runs frontier models on open-ended software, research, and cybersecurity tasks calibrated
+    by how long skilled human professionals take, reporting the 50% (or 80%) reliability time horizon.
+  high_score_means: You can hand the agent bigger, multi-hour autonomous jobs without it drifting off-track
+    or burning loops.
+  does_not_measure: Quick 2-second chat answers, prose style, or visual UI design.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: hours
+  higher_is_better: true
+half_life_notes: Scales naturally as tasks stretch from minutes to multi-hour/multi-day horizons.
+caveats:
+- Covers selected frontier releases rather than every small or open-weight model.
+pair_with:
+- osworld-2
+- terminal-bench
+replaces_legacy:
+- gaia-baseline
+last_reviewed: '2026-12-19'

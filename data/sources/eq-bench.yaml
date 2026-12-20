@@ -1,0 +1,16 @@
+id: eq-bench
+name: EQ-Bench
+url: https://eqbench.com/
+tier: tier_2_specialist
+modalities:
+- llm
+data_access:
+  type: github_json
+  endpoint: https://eqbench.com/
+  license: mit
+  notes: Independent leaderboards for Creative Writing v3 and Emotional Intelligence.
+strengths:
+- One of the few rigorous benchmarks for prose quality, narrative craft, and social nuance with bias-adjusted
+  judging.
+caveats:
+- Relies on LLM judging (with self-preference controls); pair with Arena Creative Writing human votes.

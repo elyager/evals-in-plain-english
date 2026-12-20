@@ -1,0 +1,38 @@
+id: world-models-spatial
+name: Generative World Models & Persistent 3D Environments
+aliases:
+- 3D World Model Evals
+current_version: Emerging
+phase: 2
+category_ids:
+- media-native-3d
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Evaluates whether generative world models build persistent, explorable 3D spaces that stay
+    consistent when you walk around and look back.
+  how_it_works: Tests camera-trajectory consistency, loop closure (objects staying in place when returning
+    to a spot), and physical/spatial coherence across interactive 3D world generators.
+  high_score_means: Explorable virtual environments that feel geometrically grounded instead of hallucinating
+    a new room every time the camera turns.
+  does_not_measure: Single-object mesh export or Three.js coding.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: medium
+  score_unit: rubric_score
+  higher_is_better: true
+half_life_notes: Emerging 2026 category as persistent world models mature; standardized leaderboards are
+  still coalescing.
+caveats:
+- Field is rapidly evolving — test loop closure, export formats (Gaussian splats vs. meshes), and latency
+  on your target workflow.
+pair_with:
+- arena-3d-gen
+- spatial-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

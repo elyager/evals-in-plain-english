@@ -1,0 +1,37 @@
+id: arena-video
+name: Arena Video (T2V, I2V & Video Edit)
+aliases:
+- LMArena Video
+current_version: Live
+phase: 2
+category_ids:
+- media-video
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Crowdsourced blind Elo leaderboards for text-to-video, image-to-video, and video-to-video
+    editing.
+  how_it_works: Users test diverse real-world video prompts and source clips, blindly voting on temporal
+    coherence, realism, and edit accuracy.
+  high_score_means: Strong general-purpose video quality across varied creative styles and video editing
+    tasks.
+  does_not_measure: Render cost per second or API throughput.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic crowdsourced video arena.
+caveats:
+- Pair with Artificial Analysis video arenas for cost-per-second and latency trade-offs.
+pair_with:
+- aa-video-t2v
+- aa-video-i2v
+replaces_legacy: []
+last_reviewed: '2026-12-19'

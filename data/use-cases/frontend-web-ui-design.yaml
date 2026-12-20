@@ -1,0 +1,35 @@
+id: frontend-web-ui-design
+name: Frontend Web Apps, Landing Pages & UI Components
+phase: 1
+category_ids:
+- web-and-3d-code
+user_intent_examples:
+- Build a responsive SaaS landing page or interactive dashboard in React/Tailwind
+- Create polished CSS animations, micro-interactions, and clean layout hierarchy
+- Prototype a complete single-file interactive web app
+benchmarks:
+  primary:
+  - benchmark_id: designarena-web-ui
+    why: Blind human tournament directly judging rendered website and UI component quality.
+  - benchmark_id: arena-webdev
+    why: Large-scale live-rendered React/HTML/JS preference ratings.
+  - benchmark_id: syntax-bench
+    why: Exposes cases where sites pass automated DOM checks but look terrible to real web designers.
+  secondary:
+  - benchmark_id: arena-image-to-webdev
+    why: Useful if you iterate from screenshots or Figma exports.
+  ignore:
+  - benchmark_id: livecodebench
+    why: Algorithmic puzzles don't measure visual taste, typography, or layout polish.
+  - benchmark_id: frontier-math
+    why: Math strength does not translate into good frontend aesthetics.
+practical_priorities:
+  reliability_and_hallucination: medium
+  cost_per_task: medium
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Trust blind rendered-output arenas (DesignArena, Arena WebDev, SyntaxBench) over generic coding leaderboards.
+- 'Remember harness and effort matter: test your actual editor/harness setup because UI taste varies sharply
+  across runs.'

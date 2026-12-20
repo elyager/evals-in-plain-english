@@ -1,0 +1,40 @@
+id: vals-enterprise
+name: Vals AI Enterprise Suites (Finance / Legal)
+aliases:
+- Vals Index
+- Vals Finance Agent
+current_version: Live
+phase: 1
+category_ids:
+- knowledge-work
+- tool-use-and-reliability
+source_id: vals-ai
+tracked_by_hubs:
+- vals-ai
+official_url: https://www.vals.ai/
+repo_url: null
+plain_english:
+  one_liner: Production-grade enterprise benchmarks testing models on real finance, legal, compliance,
+    and healthcare workflows.
+  how_it_works: Evaluates models and agent pipelines on domain-specific filings, contracts, financial
+    modeling, and enterprise tool tasks using expert-designed rubrics.
+  high_score_means: Strong domain accuracy and fewer costly enterprise mistakes in regulated knowledge
+    work.
+  does_not_measure: Frontend web design, 3D graphics, or consumer creative writing.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Private enterprise evaluation sets refreshed for production relevance.
+caveats:
+- Check the specific vertical leaderboard (Finance vs. Legal) rather than assuming strength transfers
+  across verticals.
+pair_with:
+- aa-briefcase
+- aa-omniscience
+replaces_legacy: []
+last_reviewed: '2026-12-19'

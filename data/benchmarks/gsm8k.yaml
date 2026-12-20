@@ -1,0 +1,35 @@
+id: gsm8k
+name: GSM8K / MATH-500
+aliases:
+- GSM8K
+- MATH-500
+current_version: '1.0'
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Grade-school and high-school math word problems already solved by small, cheap models.
+  how_it_works: Short math word problems graded on final numeric answer.
+  high_score_means: Basic arithmetic competence, zero differentiation among modern reasoning models.
+  does_not_measure: Hard research math, abstract logic, or real-world engineering.
+quality_signals:
+  status: retired
+  grading_method: exact_match
+  contamination_risk: high
+  scaffolding_sensitivity: low
+  real_world_signal: low
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Completely saturated; replaced by FrontierMath, CritPt v2, and LiveBench Math.
+caveats:
+- Only still relevant when benchmarking ultra-tiny (<3B) edge models.
+pair_with: []
+replaced_by:
+- frontier-math
+- critpt-v2
+- livebench
+last_reviewed: '2026-12-19'

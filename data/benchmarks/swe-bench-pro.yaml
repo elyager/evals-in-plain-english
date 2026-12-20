@@ -1,0 +1,43 @@
+id: swe-bench-pro
+name: SWE-bench Pro
+aliases:
+- SWE-bench Multilingual
+current_version: Pro
+phase: 1
+category_ids:
+- coding
+source_id: swe-bench-org
+tracked_by_hubs:
+- epoch-ai
+- vals-ai
+official_url: https://www.swebench.com/
+repo_url: null
+plain_english:
+  one_liner: Harder, multi-language evolution of SWE-bench testing whether an agent can resolve real repository
+    issues and pass test suites.
+  how_it_works: An agent is given an issue description and a full codebase, navigates files, writes a
+    patch, and is graded automatically on whether the hidden repository unit tests pass.
+  high_score_means: Solid multi-file debugging, patch generation, and regression avoidance in realistic
+    repositories.
+  does_not_measure: Greenfield product design, visual frontend aesthetics, or interactive chat clarity.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: medium
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Harder successor to SWE-bench Verified (which OpenAI dropped in Feb 2026 due to contamination
+  and flawed tests).
+caveats:
+- Always verify the agent harness and retry budget — custom scaffolds can swing scores substantially.
+- Publicly sourced repos eventually risk pretraining exposure over 12+ months.
+pair_with:
+- frontiercode-2
+- terminal-bench
+- maxxbench
+replaces_legacy:
+- swe-bench-verified
+- humaneval
+last_reviewed: '2026-12-19'

@@ -1,0 +1,34 @@
+id: high-stakes-factual-qa
+name: High-Stakes Factual Q&A (Low Hallucination Tolerance)
+phase: 1
+category_ids:
+- search-and-factuality
+user_intent_examples:
+- Answer compliance, medical, technical-spec, or factual questions where making up an answer is worse
+  than saying 'I don't know'
+- Verify claims and flag uncertainty honestly
+benchmarks:
+  primary:
+  - benchmark_id: aa-omniscience
+    why: Explicitly scores non-hallucination calibration alongside factual accuracy.
+  - benchmark_id: simpleqa
+    why: Separates correct answers, hallucinations, and honest abstentions.
+  secondary:
+  - benchmark_id: scale-seal
+    why: Expert-graded private evaluations catch subtle factual blunders.
+  - benchmark_id: browsecomp
+    why: Essential if web grounding is enabled to verify live facts.
+  ignore:
+  - benchmark_id: arena-creative-writing
+    why: Rewards confident storytelling, the exact opposite of calibrated abstention.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: medium
+  speed_and_latency: medium
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Check hallucination rate specifically — a model with 5% lower raw accuracy but 3x fewer confident fabrications
+  is safer.
+- Ground the model on retrieved docs or web search whenever possible rather than relying purely on closed-book
+  memory.

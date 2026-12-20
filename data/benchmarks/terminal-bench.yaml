@@ -1,0 +1,43 @@
+id: terminal-bench
+name: Terminal-Bench
+aliases:
+- tbench
+- Terminal-Bench 4.1
+- Terminal-Bench 4.0
+current_version: '4.1'
+phase: 1
+category_ids:
+- terminal
+- coding
+source_id: terminal-bench-org
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://www.tbench.ai/
+repo_url: https://github.com/harbor-framework/terminal-bench
+plain_english:
+  one_liner: Tests whether an AI agent can operate a real Linux command line to debug systems, compile
+    code, and fix broken environments end-to-end.
+  how_it_works: The model is dropped into an isolated Docker container with a shell and a concrete technical
+    goal (e.g., fix a failing build, configure a server, process logs). A hidden verification script checks
+    the final system state.
+  high_score_means: Strong autonomous CLI/DevOps reliability — the model reads error logs, iterates cleanly
+    with bash/Python tools, and recovers from failed commands.
+  does_not_measure: Frontend UI aesthetics, creative writing, or long-term product architecture.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Actively versioned (4.0 -> 4.1) and integrated into Artificial Analysis Intelligence
+  Index v5.
+caveats:
+- Compare models run on the same agent harness and timeout settings.
+- High reasoning effort can boost scores while greatly increasing wall-clock time and token burn.
+pair_with:
+- frontiercode-2
+- tau-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

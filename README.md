@@ -18,7 +18,31 @@ Most builders and power users don't actually care about benchmark acronyms. They
 
 ## Project Status
 
-**Current phase:** Phase 0 — Project Definition & Architecture (v1.0).
+**Current phase:** Phase 3 Complete — All Modalities (11 LLM/Agent + 4 Generative Media & Native 3D), Dec 2026 Baseline Model Cohort, Sync Scripts & Zero-Dependency Static Web Explorer (`dist/`).
+
+## Generated Guides & Web Explorer
+
+Auto-generated from validated YAML in `data/`:
+
+| Deliverable | What's Inside |
+| :--- | :--- |
+| [Static Web Explorer](dist/index.html) | Zero-dependency interactive explorer (`scripts/build_web.py`) with Use-Case Finder, Benchmark Decoder, Model Cohort + Pareto chart, and Don't Be Fooled checklist. |
+| [Use-Case Recommendations (Dec 2026)](guides/use-case-recommendations.md) | Best-in-Class, Strong Value, and Open-Weights picks across Phase 1 use cases. |
+| [Model Intake Cards (Dec 2026)](guides/model-intake-cards.md) | Structured evaluation cards for the 8-model baseline cohort (pricing, speed, context, open-weights, verified scores, and verdicts). |
+| [Benchmarks Cheat Sheet](guides/benchmarks-cheat-sheet.md) | All 50 active benchmarks grouped across all 15 capability categories (11 LLM/Agent + 4 Generative Media & Native 3D). |
+| [Use-Case Playbook](guides/use-case-playbook.md) | All 24 real-world builder use cases (18 LLM/Agent + 6 Generative Media & Native 3D) mapped to primary/secondary/ignore evals and the 5 practical dimensions. |
+| [Retired & Saturated Evals](guides/retired-evals.md) | The 8-benchmark "Don't Be Fooled" watchlist (including `SWE-bench Verified`, `DeepSWE`, `MMLU`, `HumanEval`) and their modern replacements. |
+| [Sources Directory](guides/sources-directory.md) | Tiered directory of all 25 benchmark hubs, specialist arenas, and data access endpoints. |
+
+### Validate, Sync, Generate Guides & Build Web Explorer
+
+```bash
+.venv/bin/python scripts/validate.py
+.venv/bin/python scripts/render_guides.py
+.venv/bin/python scripts/build_web.py
+.venv/bin/python scripts/sync/epoch_ai.py --limit 15
+.venv/bin/python scripts/new_model_intake.py --id my-model --name "My Model" --provider "Lab"
+```
 
 ## Definition Documents
 
@@ -30,6 +54,7 @@ Most builders and power users don't actually care about benchmark acronyms. They
 | 04 | [Data Schema & Repo Architecture](docs/04-data-schema.md) | Structured YAML/JSON schemas (`benchmarks`, `categories`, `use-cases`, `sources`, `models`) designed to stay human-editable now and power a web app or CLI later. |
 | 05 | [New-Model Intake Workflow](docs/05-model-intake-workflow.md) | Step-by-step process and Model Intake Card template for evaluating and placing newly released models without falling for marketing charts. |
 | 06 | [Roadmap](docs/06-roadmap.md) | Phased execution plan from Phase 0 definition through Phase 1 catalog build, data sync, and Phase 2/3 expansion. |
+| Ref | [Videos & Reading List](docs/references/videos-and-reading-list.md) | Curated external videos, benchmark audits, and primary research informing this project. |
 
 ## Core Design Principles
 

@@ -1,0 +1,31 @@
+id: massive-context-codebase-doc-chat
+name: Chatting Over Huge Codebases or 100k–1M Token Docs
+phase: 1
+category_ids:
+- long-context
+user_intent_examples:
+- Load an entire book, legal discovery dump, or 300k-token repository into one context
+- Cross-reference multiple similar clauses or functions buried deep in a huge prompt
+benchmarks:
+  primary:
+  - benchmark_id: mrcr-v2
+    why: 8-needle disambiguation stress test that exposes where advertised context windows actually degrade.
+  secondary:
+  - benchmark_id: aa-briefcase
+    why: Tests practical multi-file reasoning across thousands of source files.
+  - benchmark_id: frontiercode-2
+    why: Shows whether large-repo context translates into accurate code edits.
+  ignore:
+  - benchmark_id: niah-1-needle
+    why: Trivially saturated; almost every model prints an all-green 1-needle heatmap.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: critical
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: critical
+selection_rules_plain_english:
+- Never trust the advertised context window (e.g., 1M tokens) without checking MRCR v2 accuracy at your
+  target token length.
+- Check prompt caching discounts and TTFT at high token counts — uncached 200k-token turns get expensive
+  and slow fast.

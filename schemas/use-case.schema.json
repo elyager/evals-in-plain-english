@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evals-in-plain-english.local/schemas/use-case.schema.json",
+  "title": "UseCase",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "phase",
+    "category_ids",
+    "user_intent_examples",
+    "benchmarks",
+    "practical_priorities",
+    "selection_rules_plain_english"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 3 },
+    "phase": { "type": "integer", "enum": [1, 2] },
+    "category_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    },
+    "user_intent_examples": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "benchmarks": {
+      "type": "object",
+      "required": ["primary", "secondary", "ignore"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/benchmarkRef" }
+        },
+        "secondary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/benchmarkRef" }
+        },
+        "ignore": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/benchmarkRef" }
+        }
+      }
+    },
+    "practical_priorities": {
+      "type": "object",
+      "required": [
+        "reliability_and_hallucination",
+        "cost_per_task",
+        "speed_and_latency",
+        "open_weights_availability",
+        "effective_context"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reliability_and_hallucination": { "$ref": "#/$defs/priority" },
+        "cost_per_task": { "$ref": "#/$defs/priority" },
+        "speed_and_latency": { "$ref": "#/$defs/priority" },
+        "open_weights_availability": { "$ref": "#/$defs/priority" },
+        "effective_context": { "$ref": "#/$defs/priority" }
+      }
+    },
+    "selection_rules_plain_english": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 10 }
+    }
+  },
+  "$defs": {
+    "benchmarkRef": {
+      "type": "object",
+      "required": ["benchmark_id", "why"],
+      "additionalProperties": false,
+      "properties": {
+        "benchmark_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "why": { "type": "string", "minLength": 10 }
+      }
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    }
+  }
+}

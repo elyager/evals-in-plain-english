@@ -1,0 +1,41 @@
+id: osworld-2
+name: OSWorld 2.0
+aliases:
+- OSWorld-Verified
+- OSWorld
+current_version: '2.0'
+phase: 1
+category_ids:
+- computer-use
+source_id: xlang-osworld
+tracked_by_hubs: []
+official_url: https://osworld.xlang.ai/
+repo_url: https://github.com/xlang-ai/OSWorld
+plain_english:
+  one_liner: Tests whether an AI agent can control a real desktop computer via screenshots, mouse clicks,
+    and keystrokes on multi-step workflows.
+  how_it_works: Runs agents inside live Ubuntu/desktop VMs across real apps (browsers, office suites,
+    file managers, terminals). OSWorld 2.0 extends tasks to long horizons (>1 hour human time) with execution-based
+    verification.
+  high_score_means: Accurate GUI clicking/grounding, cross-app coordination, and ability to recover when
+    a UI dialog or app state behaves unexpectedly.
+  does_not_measure: Raw text writing quality, fast API-only tool calling, or pure math.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: OSWorld 1.0 reached 85–90%+ saturation; OSWorld 2.0 restored substantial long-horizon
+  headroom.
+caveats:
+- Always distinguish OSWorld 1.0/Verified scores from much harder OSWorld 2.0 scores.
+- Per-step screenshot latency matters massively in real desktop automation.
+pair_with:
+- metr-time-horizon
+- mmmu-pro
+replaces_legacy:
+- gaia-baseline
+last_reviewed: '2026-12-19'

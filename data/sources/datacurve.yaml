@@ -1,0 +1,15 @@
+id: datacurve
+name: Datacurve (DeepSWE)
+url: https://deepswe.datacurve.ai
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: 113 newly written multi-file long-horizon software engineering tasks.
+strengths:
+- Originally built from scratch to test long-horizon engineering without GitHub contamination.
+caveats:
+- Rapidly saturated/overfit within ~2 months of going public; pair with MaxxBench perturbation results.

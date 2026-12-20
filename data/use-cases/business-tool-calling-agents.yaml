@@ -1,0 +1,29 @@
+id: business-tool-calling-agents
+name: Customer Support & Business API Tool-Calling Agents
+phase: 1
+category_ids:
+- tool-use-and-reliability
+user_intent_examples:
+- Run a customer support bot that checks orders, enforces refund policies, and calls backend APIs
+- Execute multi-step CRM, billing, or ops automations where policy violations are unacceptable
+benchmarks:
+  primary:
+  - benchmark_id: tau-bench
+    why: Uniquely measures pass^k consistency and strict policy adherence across multi-turn tool calls.
+  - benchmark_id: automation-bench-aa
+    why: Evaluates end-to-end SaaS workflow automation accuracy.
+  secondary:
+  - benchmark_id: aa-omniscience
+    why: Checks whether the agent abstains instead of hallucinating policy rules or tool params.
+  ignore:
+  - benchmark_id: arena-creative-writing
+    why: Flowery prose hurts structured policy-compliant tool execution.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: critical
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Never judge a production tool-calling model by single-shot pass@1 — require high TAU-bench pass^k consistency.
+- Keep latency low for live customer chats and test edge-case refusal/escalation prompts before shipping.

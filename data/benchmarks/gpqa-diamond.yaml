@@ -1,0 +1,38 @@
+id: gpqa-diamond
+name: GPQA Diamond
+aliases:
+- GPQA
+current_version: Diamond
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: academic-open-evals
+tracked_by_hubs:
+- epoch-ai
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: 198 graduate-level multiple-choice questions in physics, chemistry, and biology written by
+    domain PhDs.
+  how_it_works: Models answer tough scientific questions designed to be 'Google-proof' for non-experts,
+    with exact-match grading on the Diamond subset.
+  high_score_means: Strong scientific reasoning and STEM comprehension.
+  does_not_measure: Open-ended research, coding execution, or writing quality.
+quality_signals:
+  status: approaching_ceiling
+  grading_method: exact_match
+  contamination_risk: medium
+  scaffolding_sensitivity: low
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Frontier models are increasingly bunched near the ceiling; still useful as a baseline
+  sanity check, but pair with HLE-Diamond and CritPt v2.
+caveats:
+- Small 198-question sample means 1–2% differences between top models are mostly noise.
+pair_with:
+- hle-diamond
+- critpt-v2
+replaces_legacy:
+- mmlu
+last_reviewed: '2026-12-19'

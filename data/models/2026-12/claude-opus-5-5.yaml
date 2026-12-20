@@ -1,0 +1,90 @@
+id: claude-opus-5-5
+display_name: Claude Opus 5.5
+provider: Anthropic
+release_date: '2026-09-22'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: 4.0
+    output_per_1m_usd: 20.0
+    cached_input_per_1m_usd: 0.2
+    cost_per_task_tier: high
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: configurable
+  effective_context:
+    advertised_tokens: 1000000
+    reliable_recall_tier: high
+    notes: 1M context window (128k max output) with $0.20/M cache reads.
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Sustained >50% real-world daily developer usage share in T3 Code; strong adherence
+      to scope and clear explanations.
+scores:
+- benchmark_id: terminal-bench
+  value: 65.76
+  unit: percent_pass
+  source_tier: tier_2_specialist
+  source_id: terminal-bench-org
+  effort_setting: max
+  harness: Claude Code
+  recorded_at: '2026-12-18'
+  notes: Terminal-Bench 4.1 resolution rate.
+- benchmark_id: designarena-web-ui
+  value: 1819.0
+  unit: elo
+  source_tier: tier_2_specialist
+  source_id: designarena
+  effort_setting: default
+  harness: null
+  recorded_at: '2026-12-18'
+  notes: Peak WebDev / DesignArena Elo (~1819).
+- benchmark_id: syntax-bench
+  value: 84.0
+  unit: rubric_score
+  source_tier: tier_2_specialist
+  source_id: syntax-fm
+  effort_setting: medium
+  harness: Claude Code
+  recorded_at: '2026-12-18'
+  notes: Won blind CLI tool ergonomics test (CJ Reynolds) and favored daily driver.
+use_case_placement:
+  excels_at:
+  - use_case_id: multi-file-repo-coding
+    tier: best_in_class
+    rationale: Half the price of $8/$40 flagships while dominating real daily developer retention (>50%
+      in T3 Code).
+  - use_case_id: frontend-web-ui-design
+    tier: best_in_class
+    rationale: Top WebDev Elo (~1819) with strong visual taste and React/CSS fluency.
+  - use_case_id: design-mockup-to-code
+    tier: best_in_class
+    rationale: Combines top frontend code quality with reliable visual layout parsing.
+  - use_case_id: creating-interactive-3d-scenes
+    tier: top_tier
+    rationale: Strong interactive web/Three.js generation at half the cost of Fable 5.2.
+  - use_case_id: terminal-cli-devops
+    tier: top_tier
+    rationale: 65.76% on Terminal-Bench 4.1 plus blind CLI design winner on SyntaxBench.
+  - use_case_id: desktop-gui-computer-use
+    tier: best_in_class
+    rationale: Co-leads OSWorld 2.0 desktop computer-use benchmarks.
+  - use_case_id: business-tool-calling-agents
+    tier: best_in_class
+    rationale: High multi-turn tool discipline and clear user communication.
+  - use_case_id: creative-writing-copy-eq
+    tier: top_tier
+    rationale: Natural prose tone without overly robotic formatting.
+  weak_or_avoid_for:
+  - use_case_id: private-local-self-hosted
+    rationale: Proprietary cloud-only model.
+  summary_verdict: The most balanced flagship daily driver for software engineering, frontend/UI, and
+    computer use — delivering near-peak capability at half the cost of $8/$40 tiers.

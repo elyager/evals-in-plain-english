@@ -1,0 +1,30 @@
+id: deep-web-research-synthesis
+name: Deep Research & Multi-Step Web Search Synthesis
+phase: 1
+category_ids:
+- search-and-factuality
+user_intent_examples:
+- Investigate a competitive market across 20 sources and produce a cited briefing
+- Find obscure technical specs, regulatory updates, or current-events facts across multiple sites
+benchmarks:
+  primary:
+  - benchmark_id: browsecomp
+    why: Directly tests multi-step web search persistence to uncover hard-to-find verifiable facts.
+  - benchmark_id: arena-search
+    why: Measures real human preference for cited, up-to-date search synthesis.
+  secondary:
+  - benchmark_id: aa-omniscience
+    why: Ensures the model doesn't fabricate citations or extrapolate beyond retrieved sources.
+  ignore:
+  - benchmark_id: gaia-baseline
+    why: Baseline GAIA is largely saturated among top research agents.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: medium
+  speed_and_latency: medium
+  open_weights_availability: low
+  effective_context: high
+selection_rules_plain_english:
+- Pair BrowseComp (can it find the needle on the live web?) with AA-Omniscience (does it avoid inventing
+  facts?).
+- Remember search quality depends on BOTH the model and the search API/tooling connected to it.

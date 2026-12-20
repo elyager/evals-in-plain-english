@@ -1,0 +1,15 @@
+id: mmmu-org
+name: MMMU Benchmark Team
+url: https://mmmu-benchmark.github.io/
+tier: tier_2_specialist
+modalities:
+- vision
+data_access:
+  type: github_json
+  endpoint: https://mmmu-benchmark.github.io/
+  license: apache_2
+  notes: Maintains MMMU and the stricter vision-only MMMU-Pro benchmark.
+strengths:
+- MMMU-Pro filters out text-only shortcuts and embeds questions into images to force true visual reading.
+caveats:
+- Academic multiple-choice format differs from interactive UI grounding or messy real-world PDFs.

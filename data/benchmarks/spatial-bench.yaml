@@ -1,0 +1,37 @@
+id: spatial-bench
+name: SpatialBench
+aliases:
+- Spatial Reasoning Benchmark
+current_version: '1.0'
+phase: 1
+category_ids:
+- web-and-3d-code
+- vision-understanding
+source_id: academic-open-evals
+tracked_by_hubs: []
+official_url: https://epoch.ai/benchmarks
+repo_url: null
+plain_english:
+  one_liner: Tests raw 2D and 3D geometric intuition — mental rotation, spatial coordinates, depth, and
+    relative object positions.
+  how_it_works: Presents geometric and multi-view spatial reasoning problems requiring exact coordinate
+    or orientation tracking rather than surface-level visual captioning.
+  high_score_means: Fewer flipped axes, inside-out meshes, and broken camera math when writing 3D/CAD/robotics
+    code.
+  does_not_measure: Aesthetic taste, lighting/shading artistry, or general web UI polish.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: medium
+  scaffolding_sensitivity: low
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Good diagnostic companion to interactive 3D arenas when debugging geometric failures.
+caveats:
+- Pure geometric accuracy doesn't guarantee visually appealing 3D scenes on its own.
+pair_with:
+- aa-3d
+- designarena-3d-gamedev
+replaces_legacy: []
+last_reviewed: '2026-12-19'

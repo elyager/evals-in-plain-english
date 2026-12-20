@@ -1,0 +1,38 @@
+id: simpleqa
+name: SimpleQA
+aliases:
+- SimpleQA Verified
+current_version: '1.0'
+phase: 1
+category_ids:
+- search-and-factuality
+source_id: openai-evals
+tracked_by_hubs: []
+official_url: https://openai.com/
+repo_url: null
+plain_english:
+  one_liner: Closed-book factual recall and hallucination test built from short, indisputable, single-answer
+    facts.
+  how_it_works: 'Asks thousands of unambiguous factual questions without web search and tracks three buckets:
+    correct, incorrect (hallucinated), and abstained (''not sure'').'
+  high_score_means: Strong baked-in world knowledge and honest calibration when the model doesn't know
+    something.
+  does_not_measure: Reasoning, coding, or web-search retrieval quality.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: medium
+  scaffolding_sensitivity: low
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Still informative when comparing accuracy vs. hallucination rate, though AA-Omniscience
+  is better protected against contamination.
+caveats:
+- Closed-book only — a model with lower SimpleQA can still be great at factual tasks when paired with
+  web search.
+pair_with:
+- aa-omniscience
+- browsecomp
+replaces_legacy: []
+last_reviewed: '2026-12-19'

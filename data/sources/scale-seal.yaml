@@ -1,0 +1,18 @@
+id: scale-seal
+name: Scale SEAL Leaderboards
+url: https://labs.scale.com/leaderboard
+tier: tier_1_hub
+modalities:
+- llm
+- agents
+- vision
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Private, held-out expert-graded evaluation leaderboards.
+strengths:
+- Private datasets shield test items from web scraping and direct training leakage.
+- Graded by vetted domain experts across coding, reasoning, instruction following, and multi-turn robustness.
+caveats:
+- Prompts are private and cannot be independently audited by the community.

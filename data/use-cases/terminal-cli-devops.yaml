@@ -1,0 +1,34 @@
+id: terminal-cli-devops
+name: Terminal, CLI, DevOps & Server Debugging
+phase: 1
+category_ids:
+- terminal
+- coding
+user_intent_examples:
+- Debug a failing Docker build or broken Linux systemd service
+- Write and run shell/Python scripts to parse logs, migrate data, or configure CI
+- Build a polished developer CLI tool with clean flags and help output
+benchmarks:
+  primary:
+  - benchmark_id: terminal-bench
+    why: Gold standard for autonomous containerized shell execution, debugging, and environment fixes.
+  - benchmark_id: syntax-bench
+    why: Includes blind human CLI design and real-world developer ergonomics tests.
+  secondary:
+  - benchmark_id: metr-time-horizon
+    why: Shows how long the agent stays coherent on multi-step autonomous ops tasks.
+  - benchmark_id: swe-bench-pro
+    why: Good complement when DevOps tasks require patching application code.
+  ignore:
+  - benchmark_id: arena-creative-writing
+    why: Prose quality has zero correlation with shell debugging reliability.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Anchor your shortlist on Terminal-Bench 4.1 — high chat scores do not guarantee shell reliability.
+- 'Watch hallucination rate closely: a model that invents CLI flags or destructive shell commands wastes
+  time or breaks environments.'

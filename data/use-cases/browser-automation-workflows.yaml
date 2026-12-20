@@ -1,0 +1,33 @@
+id: browser-automation-workflows
+name: Browser Automation & Web Workflows
+phase: 1
+category_ids:
+- computer-use
+- tool-use-and-reliability
+user_intent_examples:
+- Navigate web portals, fill complex multi-page forms, and extract or submit structured data
+- Automate back-office SaaS admin actions in a live browser
+benchmarks:
+  primary:
+  - benchmark_id: osworld-2
+    why: Tests long-horizon visual + browser interaction with real execution checks.
+  - benchmark_id: webarena
+    why: Classic diagnostic for multi-step JS web apps, forms, and checkout flows.
+  secondary:
+  - benchmark_id: automation-bench-aa
+    why: Captures SaaS workflow orchestration quality.
+  - benchmark_id: browsecomp
+    why: Useful when browser tasks involve deep multi-page research.
+  ignore:
+  - benchmark_id: mmlu
+    why: Static Q&A says nothing about interactive DOM/browser state management.
+practical_priorities:
+  reliability_and_hallucination: critical
+  cost_per_task: high
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Verify error recovery and per-trajectory cost — browser agents fail expensively when stuck in click
+  loops.
+- Prefer models with strong visual grounding if target sites have messy or dynamic DOMs.

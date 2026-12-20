@@ -1,0 +1,40 @@
+id: mrcr-v2
+name: MRCR v2 (8-Needle)
+aliases:
+- MRCR
+- Multi-Round Coreference Resolution
+current_version: '2.0'
+phase: 1
+category_ids:
+- long-context
+source_id: openai-evals
+tracked_by_hubs: []
+official_url: https://openai.com/
+repo_url: null
+plain_english:
+  one_liner: 'The real stress test for giant context windows: hides 8 nearly identical ''needles'' across
+    up to 1M+ tokens and asks the model to retrieve the exact right one.'
+  how_it_works: Stuffs long multi-turn conversations or massive text blocks with 8 very similar items
+    (e.g., 8 poems or facts on the same topic) and asks the model to reproduce e.g. the 5th one verbatim,
+    measuring how accuracy decays as context grows (128k, 256k, 1M).
+  high_score_means: The advertised context window is actually usable — the model won't blur together similar
+    files, functions, or contract clauses buried deep in the prompt.
+  does_not_measure: Tool use, coding execution, or short-prompt reasoning.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Procedural needle generation makes it contamination-resistant; always read the curve
+  by token length (e.g., 128k vs. 1M).
+caveats:
+- A model can score 95% at 64k and collapse to 35% at 512k — never rely on a single averaged number.
+pair_with:
+- aa-briefcase
+- gdp-pdf
+replaces_legacy:
+- niah-1-needle
+last_reviewed: '2026-12-19'

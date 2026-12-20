@@ -1,0 +1,41 @@
+id: aa-voice-agents
+name: AA Voice Agents & Speech-to-Speech Arena
+aliases:
+- Artificial Analysis Speech-to-Speech
+current_version: Live
+phase: 2
+category_ids:
+- media-audio-voice
+- tool-use-and-reliability
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Evaluates real-time conversational voice AI — comparing native speech-to-speech models against
+    modular STT + LLM + TTS pipelines.
+  how_it_works: Measures full-duplex conversational dynamics, response latency, interruption handling,
+    and task completion across live voice interactions.
+  high_score_means: Snappy, natural phone/voice assistants that handle interruptions gracefully without
+    awkward 3-second silences.
+  does_not_measure: Long-form offline audio transcription or scripted studio voiceovers.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Captures the real-world trade-off between native S2S naturalness and modular STT+LLM+TTS
+  tool reliability.
+caveats:
+- Native S2S models can sound more natural while modular pipelines often follow strict tool/policy rules
+  more reliably — pair with TAU-bench.
+pair_with:
+- aa-stt
+- aa-tts
+- tau-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

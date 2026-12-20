@@ -1,0 +1,41 @@
+id: arc-agi-2
+name: ARC-AGI-2
+aliases:
+- ARC-AGI
+- ARC Prize
+current_version: '2.0'
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: arc-prize
+tracked_by_hubs:
+- epoch-ai
+official_url: https://arcprize.org/
+repo_url: null
+plain_english:
+  one_liner: Tests genuine fluid reasoning on novel visual grid puzzles where memorizing past training
+    examples doesn't work.
+  how_it_works: Shows a model a few input-output colored grid examples that obey an unspoken abstract
+    rule, and asks it to infer the rule and generate the exact output grid for a brand-new test input
+    — tracked alongside compute cost per task.
+  high_score_means: Strong novel pattern induction and out-of-distribution logic on weird edge cases that
+    don't resemble textbook problems.
+  does_not_measure: Language fluency, software engineering tooling, or real-world factual knowledge.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: ARC-AGI-2 replaced the saturating ARC-AGI-1 with much harder compositional rules and
+  semi-private evaluation sets.
+caveats:
+- Watch cost per task closely — brute-force test-time search can buy higher ARC scores at impractical
+  dollar costs.
+pair_with:
+- hle-diamond
+- livebench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

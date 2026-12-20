@@ -1,0 +1,16 @@
+id: livebench
+name: LiveBench
+url: https://livebench.ai/
+tier: tier_1_hub
+modalities:
+- llm
+data_access:
+  type: github_json
+  endpoint: https://livebench.ai/
+  license: mixed_open
+  notes: Continuously refreshed questions with objective automated grading and public leaderboard exports.
+strengths:
+- Monthly/periodic question refresh from recent sources fights training-data contamination.
+- Objective ground-truth scoring with zero LLM-judge bias.
+caveats:
+- Tasks are shorter and less environment-heavy than full multi-file coding or OS agent benchmarks.

@@ -1,0 +1,38 @@
+id: aa-image-t2i
+name: AA-Image-T2I (Text-to-Image Arena)
+aliases:
+- Artificial Analysis Image Arena
+current_version: Live
+phase: 2
+category_ids:
+- media-image
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Blind pairwise human vote ranking text-to-image models on visual aesthetics, photorealism,
+    and prompt adherence alongside generation price and speed.
+  how_it_works: Users compare two anonymous generated images from the same text prompt side-by-side and
+    vote on the winner, producing Elo scores paired with cost per image and generation latency.
+  high_score_means: Strong visual composition, accurate text rendering inside images, and reliable prompt
+    following across styles.
+  does_not_measure: Editing existing photos cleanly or maintaining character consistency across multi-shot
+    video.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic pairwise arena refreshed continuously as new image models ship.
+caveats:
+- Crowdsourced voters can favor glossy, high-contrast aesthetics over strict brand or layout fidelity.
+pair_with:
+- aa-image-editing
+- arena-image-gen
+replaces_legacy: []
+last_reviewed: '2026-12-19'

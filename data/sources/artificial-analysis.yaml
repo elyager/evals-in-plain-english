@@ -1,0 +1,27 @@
+id: artificial-analysis
+name: Artificial Analysis
+url: https://artificialanalysis.ai/
+secondary_urls:
+- label: API Docs
+  url: https://artificialanalysis.ai/docs
+tier: tier_1_hub
+modalities:
+- llm
+- agents
+- vision
+- image
+- video
+- audio
+- 3d
+data_access:
+  type: public_api
+  endpoint: https://artificialanalysis.ai/api/v2/language/models
+  license: proprietary_api
+  notes: Free public REST API v2 with x-api-key header; commercial tier for time-series and provider-level
+    metrics.
+strengths:
+- 'Pairs capability scores with operational metrics: cost per task, time per task, tok/s, and TTFT.'
+- Intelligence Index v5 uses ~60% private/held-out datasets across 4 equally weighted pillars.
+caveats:
+- Headline Intelligence Index scores generally run models at maximum reasoning effort.
+- Always read cost-per-task and time-per-task alongside raw index rank.

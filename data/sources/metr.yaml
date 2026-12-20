@@ -1,0 +1,15 @@
+id: metr
+name: METR (Model Evaluation & Threat Research)
+url: https://metr.org/
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Publishes autonomous task time-horizon studies and long-horizon engineering evaluations.
+strengths:
+- 'Translates abstract agent scores into an intuitive unit: human-equivalent hours of autonomous work.'
+caveats:
+- Evaluates a selective set of frontier models at periodic release milestones rather than every model.

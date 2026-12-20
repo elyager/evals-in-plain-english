@@ -1,0 +1,37 @@
+id: arena-webdev
+name: Arena WebDev
+aliases:
+- WebDev Arena
+current_version: Live
+phase: 1
+category_ids:
+- web-and-3d-code
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Large-scale blind A/B arena where humans vote on live-rendered React and HTML/JS web apps
+    built by models.
+  how_it_works: Two anonymous models generate full interactive web apps from the same user prompt; the
+    platform renders both live in sandboxes so voters interact with them before picking a winner.
+  high_score_means: Polished frontend prototyping, clean component state, and fewer broken runtime imports
+    in React/HTML/CSS.
+  does_not_measure: Multi-repository backend engineering or long-horizon DevOps.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Continuously fed by live developer prompts.
+caveats:
+- Favors eye-catching one-shot demos over clean, maintainable long-term codebase architecture.
+pair_with:
+- designarena-web-ui
+- arena-image-to-webdev
+replaces_legacy: []
+last_reviewed: '2026-12-19'

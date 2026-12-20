@@ -1,0 +1,16 @@
+id: cognition
+name: Cognition (FrontierCode)
+url: https://artificialanalysis.ai/
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Private software engineering benchmark (FrontierCode 2.0) integrated into Artificial Analysis
+    Intelligence Index v5.
+strengths:
+- Private held-out repo tasks graded on real maintainer merge/acceptance criteria.
+caveats:
+- Private test set cannot be inspected publicly.

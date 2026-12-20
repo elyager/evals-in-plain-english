@@ -1,0 +1,39 @@
+id: tau-bench
+name: TAU-bench / tau2-bench
+aliases:
+- τ-bench
+- tau2-bench
+current_version: '2.0'
+phase: 1
+category_ids:
+- tool-use-and-reliability
+source_id: sierra-research
+tracked_by_hubs: []
+official_url: https://taubench.com/
+repo_url: https://github.com/sierra-research/tau2-bench
+plain_english:
+  one_liner: Tests whether a tool-calling agent follows strict business rules and succeeds consistently
+    across repeated runs — not just once by luck.
+  how_it_works: Simulates multi-turn customer support or enterprise workflows (retail, airlines, telecom/banking)
+    with real database APIs and strict policy docs, graded by final database state and pass^k consistency
+    across multiple trials.
+  high_score_means: Production-grade tool reliability — the model respects edge-case policies, avoids
+    hallucinating tool parameters, and doesn't randomly fail 1 in 4 runs.
+  does_not_measure: Codebase engineering, creative writing, or visual perception.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: pass^k consistency metric keeps it brutally revealing even when pass^1 looks high.
+caveats:
+- Always check pass^4 / pass^8 reliability rather than single-try pass^1 — scores often drop sharply under
+  repeated consistency.
+pair_with:
+- automation-bench-aa
+- aa-omniscience
+replaces_legacy: []
+last_reviewed: '2026-12-19'

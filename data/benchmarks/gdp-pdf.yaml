@@ -1,0 +1,38 @@
+id: gdp-pdf
+name: GDP.pdf
+aliases:
+- GDPval-AA
+current_version: '1.0'
+phase: 1
+category_ids:
+- knowledge-work
+- vision-understanding
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Tests how accurately a model parses and reasons over dense, layout-heavy multi-page PDFs
+    (tables, charts, footnotes, multi-column reports).
+  how_it_works: Feeds complex PDF pages (visually for multimodal models) and grades exact data extraction
+    and cross-page reasoning inside Artificial Analysis v5 (5% weight).
+  high_score_means: Trustworthy financial report, contract, and technical spec reading without misreading
+    table columns or skipping visual footnotes.
+  does_not_measure: Coding execution, web browsing, or creative writing.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Held-out document set maintained by Artificial Analysis.
+caveats:
+- Results depend on whether you pass PDF pages as images vs. brittle OCR text extraction.
+pair_with:
+- aa-briefcase
+- mmmu-pro
+replaces_legacy: []
+last_reviewed: '2026-12-19'

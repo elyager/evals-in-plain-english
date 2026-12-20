@@ -1,0 +1,43 @@
+id: frontiercode-2
+name: FrontierCode 2.0
+aliases:
+- FrontierCode
+current_version: '2.0'
+phase: 1
+category_ids:
+- coding
+source_id: cognition
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Tests whether a coding agent can ship real software changes that an actual repository maintainer
+    would merge.
+  how_it_works: Models work inside private, held-out software repositories on realistic engineering tasks
+    and are graded against maintainer-level acceptance standards rather than toy unit snippets.
+  high_score_means: Strong end-to-end codebase comprehension, clean multi-file edits, and fewer half-baked
+    patches that pass a weak test while breaking architecture.
+  does_not_measure: Interactive UI/visual taste, low-latency inline autocomplete speed, or creative prose.
+quality_signals:
+  status: active
+  grading_method: hybrid
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Private held-out dataset in Artificial Analysis Intelligence Index v5 (~60% private suite)
+  designed to resist rapid public saturation.
+caveats:
+- Private dataset cannot be audited publicly by outside developers.
+- Scores are typically measured at high reasoning effort — check cost per task and time per task alongside
+  accuracy.
+pair_with:
+- terminal-bench
+- aider-polyglot
+- maxxbench
+replaces_legacy:
+- swe-bench-verified
+- humaneval
+last_reviewed: '2026-12-19'

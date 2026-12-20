@@ -1,0 +1,153 @@
+categories:
+  # Phase 1 — LLMs, Multimodal Understanding & Agents
+  - id: coding
+    name: Software Engineering & Coding
+    phase: 1
+    plain_english_question: >-
+      Can this model navigate a real codebase, fix bugs, apply clean diffs, and
+      solve hard algorithmic problems?
+    description: >-
+      Evaluates multi-file repository engineering, patch/diff accuracy, bug
+      fixing, and algorithmic problem solving across programming languages.
+
+  - id: terminal
+    name: Terminal, CLI & DevOps
+    phase: 1
+    plain_english_question: >-
+      Can I drop this model into a shell and trust it to configure servers,
+      debug builds, run scripts, and fix broken environments?
+    description: >-
+      Evaluates autonomous command-line execution inside real or containerized
+      operating systems, including log debugging, dependency fixing, and CLI
+      tool design.
+
+  - id: web-and-3d-code
+    name: Frontend Web, UI & Code-Generated 3D
+    phase: 1
+    plain_english_question: >-
+      Can this model build good-looking websites, interactive UI components,
+      browser games, and working 3D/Three.js scenes?
+    description: >-
+      Evaluates visual taste, responsive layout fidelity, CSS animation quality,
+      mockup-to-code conversion, and spatial/WebGL/Three.js code generation.
+
+  - id: computer-use
+    name: Desktop GUI & Browser Agents
+    phase: 1
+    plain_english_question: >-
+      Can this model look at a screen, click buttons, fill forms, and drive
+      real desktop or web apps across multi-step workflows?
+    description: >-
+      Evaluates end-to-end visual GUI control over operating systems and web
+      browsers, including long-horizon error recovery and multi-app coordination.
+
+  - id: tool-use-and-reliability
+    name: Tool Use, Workflows & Reliability
+    phase: 1
+    plain_english_question: >-
+      When wired into APIs and business rules, does it call tools accurately
+      and succeed consistently across every run?
+    description: >-
+      Evaluates structured tool calling, SaaS workflow automation, policy
+      compliance, and pass^k consistency across repeated multi-turn executions.
+
+  - id: reasoning-and-science
+    name: Deep Reasoning, Math & Science
+    phase: 1
+    plain_english_question: >-
+      Can this model solve genuinely novel logic puzzles, PhD-level science,
+      and research-grade math without relying on memorization?
+    description: >-
+      Evaluates abstract pattern induction, frontier mathematics, graduate
+      scientific reasoning, and multi-step deduction under novel constraints.
+
+  - id: knowledge-work
+    name: Knowledge Work & Document Processing
+    phase: 1
+    plain_english_question: >-
+      Can this model synthesize messy multi-file projects, dense PDFs,
+      spreadsheets, and enterprise domain workflows?
+    description: >-
+      Evaluates complex office deliverables, multi-page document parsing,
+      spreadsheet synthesis, and domain-specific finance/legal workflows.
+
+  - id: long-context
+    name: Long Context & Memory
+    phase: 1
+    plain_english_question: >-
+      When I paste a huge codebase, book, or 50 documents, does it actually
+      remember and cross-reference details buried in the middle?
+    description: >-
+      Evaluates effective recall, coreference resolution, and multi-needle
+      reasoning across massive context windows (100k to 1M+ tokens).
+
+  - id: search-and-factuality
+    name: Web Research, Factuality & Non-Hallucination
+    phase: 1
+    plain_english_question: >-
+      When it searches the web or answers factual questions, does it find
+      accurate answers and admit when it doesn't know instead of making things up?
+    description: >-
+      Evaluates live web retrieval synthesis, factual accuracy, calibration,
+      and resistance to confident hallucination.
+
+  - id: vision-understanding
+    name: Vision & Multimodal Understanding
+    phase: 1
+    plain_english_question: >-
+      Can it accurately read complex charts, engineering diagrams, screenshots,
+      and visual layouts rather than guessing from text?
+    description: >-
+      Evaluates native visual comprehension across technical diagrams, dense
+      tables, UI screenshots, and visual-only reasoning tasks.
+
+  - id: writing-and-eq
+    name: Writing, Editing, Instruction Following & EQ
+    phase: 1
+    plain_english_question: >-
+      Does it write natural, compelling prose, follow nuanced formatting/tone
+      constraints, and pick up on human subtext?
+    description: >-
+      Evaluates creative writing craft, prose style, strict constraint
+      adherence, and emotional/social intelligence in conversation.
+
+  # Phase 2 — Standalone Generative Media & Native 3D (Planned Expansion)
+  - id: media-image
+    name: Image Generation & Editing
+    phase: 2
+    plain_english_question: >-
+      How realistic, aesthetically strong, and prompt-faithful are its
+      generated or edited images?
+    description: >-
+      Phase 2 category covering text-to-image synthesis and single/multi-image
+      editing models.
+
+  - id: media-video
+    name: Video Generation & Editing
+    phase: 2
+    plain_english_question: >-
+      How coherent, realistic, and controllable are its generated or edited
+      video clips?
+    description: >-
+      Phase 2 category covering text-to-video, image-to-video, and video
+      editing models.
+
+  - id: media-audio-voice
+    name: Speech, Audio & Real-Time Voice Agents
+    phase: 2
+    plain_english_question: >-
+      How accurately does it transcribe speech, how natural are its voices, and
+      how smooth are real-time voice conversations?
+    description: >-
+      Phase 2 category covering STT (WER), TTS synthesis, and full-duplex
+      speech-to-speech voice stacks.
+
+  - id: media-native-3d
+    name: Native 3D Asset & World Generation
+    phase: 2
+    plain_english_question: >-
+      Can it directly generate usable 3D meshes, textured assets, or explorable
+      3D environments?
+    description: >-
+      Phase 2 category covering native 3D mesh/asset generators and generative
+      world models beyond code-generated Three.js scenes.

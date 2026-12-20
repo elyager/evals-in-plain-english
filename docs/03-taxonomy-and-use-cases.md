@@ -10,9 +10,9 @@ This document defines how we group AI benchmarks into plain-English capability c
 
 | ID | Category Name | Plain-English Question It Answers | Anchor Benchmarks (Initial Set) |
 | :--- | :--- | :--- | :--- |
-| `coding` | **Software Engineering & Coding** | Can this model navigate a real codebase, fix bugs, apply clean diffs, and solve hard algorithmic problems? | SWE-bench (Verified / Pro), FrontierCode 2.0, Aider Polyglot, LiveCodeBench, Arena Coding |
-| `terminal` | **Terminal, CLI & DevOps** | Can I drop this model into a shell and trust it to configure servers, debug builds, run scripts, and fix broken environments? | Terminal-Bench (4.0/4.1), Terminal-Bench-Science |
-| `web-and-3d-code` | **Frontend Web, UI & Code-Generated 3D** | Can this model build good-looking websites, interactive UI components, single-file apps, games, and working 3D/Three.js scenes? | DesignArena (Web/UI/Games/3D), Arena WebDev, Arena Image-to-WebDev, AA-3D, SpatialBench |
+| `coding` | **Software Engineering & Coding** | Can this model navigate a real codebase, fix bugs, apply clean diffs, and solve hard algorithmic problems? | FrontierCode 2.0, SWE-bench Pro, MaxxBench (anti-benchmaxxing), Aider Polyglot, LiveCodeBench, Arena Coding |
+| `terminal` | **Terminal, CLI & DevOps** | Can I drop this model into a shell and trust it to configure servers, debug builds, run scripts, and fix broken environments? | Terminal-Bench (4.0/4.1), Terminal-Bench-Science, SyntaxBench (CLI) |
+| `web-and-3d-code` | **Frontend Web, UI & Code-Generated 3D** | Can this model build good-looking websites, interactive UI components, single-file apps, games, and working 3D/Three.js scenes? | DesignArena (Web/UI/Games/3D), Arena WebDev, Arena Image-to-WebDev, SyntaxBench (Web/CSS), AA-3D, SpatialBench |
 | `computer-use` | **Desktop GUI & Browser Agents** | Can this model look at a screen, click buttons, fill forms, and drive real desktop or web apps across multi-step workflows? | OSWorld (Verified / 2.0), WebArena, WebVoyager, METR Time-Horizon |
 | `tool-use-and-reliability` | **Tool Use, Workflows & Reliability** | When wired into APIs and business rules, does it call tools accurately and succeed *consistently* across every run? | TAU-bench / tau2-bench (`pass^k`), AutomationBench-AA, Arena Agent |
 | `reasoning-and-science` | **Deep Reasoning, Math & Science** | Can this model solve genuinely novel logic puzzles, PhD-level science, and research-grade math without relying on memorization? | ARC-AGI-2, HLE-Diamond, GPQA Diamond, FrontierMath, CritPt v2, LiveBench Reasoning |
@@ -81,3 +81,5 @@ When a model launch blog highlights one of these legacy benchmarks, treat it as 
 | **Basic 1-Needle NIAH** | Finding one obvious sentence pasted into a long text is trivially solved; doesn't test real long-doc synthesis. | **MRCR v2 (8-needle)**, **AA-Briefcase**, **GDP.pdf** |
 | **Original MMMU** | Many questions can be guessed from text alone without actually understanding the image. | **MMMU-Pro** |
 | **Baseline GAIA / Baseline OSWorld** | Frontier agents now score ~85–90%+ on baseline sets; headroom has moved to long-horizon tasks. | **OSWorld 2.0**, **BrowseComp**, **AA-Briefcase**, **METR** |
+| **SWE-bench Verified** *(retiring)* | Public GitHub fixes leaked into training data, and OpenAI's Feb 2026 audit of 138 hard failures found ~60% had flawed tests or unclear specs. | **FrontierCode 2.0**, **SWE-bench Pro**, **Terminal-Bench 4.1**, **MaxxBench** |
+| **Public DeepSWE** *(unperturbed)* | Public 113-task suite saw rapid saturation/benchmaxxing within ~2 months of launch. | **MaxxBench** (perturbed DeepSWE), private/held-out coding evals, personal saved prompts |

@@ -1,0 +1,17 @@
+id: arc-prize
+name: ARC Prize Foundation
+url: https://arcprize.org/
+tier: tier_2_specialist
+modalities:
+- llm
+- vision
+data_access:
+  type: manual_only
+  endpoint: null
+  license: apache_2
+  notes: Maintains ARC-AGI-1 and ARC-AGI-2 public & semi-private leaderboards with compute/cost tracking.
+strengths:
+- Tests fluid abstract pattern induction where training-data memorization fails, and reports cost per
+  task.
+caveats:
+- Visual grid puzzles measure raw generalization rather than everyday coding or writing ergonomics.

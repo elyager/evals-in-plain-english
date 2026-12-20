@@ -1,0 +1,20 @@
+id: xlang-osworld
+name: OSWorld (XLang Lab)
+url: https://osworld.xlang.ai/
+secondary_urls:
+- label: GitHub Repo
+  url: https://github.com/xlang-ai/OSWorld
+tier: tier_2_specialist
+modalities:
+- agents
+- vision
+data_access:
+  type: github_json
+  endpoint: https://github.com/xlang-ai/OSWorld
+  license: apache_2
+  notes: Open desktop GUI agent benchmark spanning OSWorld Verified and long-horizon OSWorld 2.0.
+strengths:
+- Tests real screenshot-click-keyboard control across full desktop applications with execution-based verification.
+caveats:
+- Baseline OSWorld is approaching saturation; prioritize OSWorld 2.0 long-horizon tasks and check step
+  latency.

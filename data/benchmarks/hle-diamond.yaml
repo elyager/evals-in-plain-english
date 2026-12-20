@@ -1,0 +1,43 @@
+id: hle-diamond
+name: HLE-Diamond (Humanity's Last Exam)
+aliases:
+- HLE
+- Humanity's Last Exam
+current_version: Diamond
+phase: 1
+category_ids:
+- reasoning-and-science
+source_id: cais
+tracked_by_hubs:
+- artificial-analysis
+- epoch-ai
+official_url: https://agi.safe.ai/
+repo_url: null
+plain_english:
+  one_liner: Refined 1,000-question stress test of PhD- and research-frontier reasoning and specialist
+    knowledge across disciplines.
+  how_it_works: HLE-Diamond curates a cleaner, higher-signal 1,000-question core from Humanity's Last
+    Exam split evenly between hard reasoning and advanced domain expertise (including visual items).
+  high_score_means: Deep multi-step analytical horsepower and specialist subject mastery well beyond textbook
+    trivia.
+  does_not_measure: Everyday coding ergonomics, agentic tool execution, or clear product communication.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: medium
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Core component (10% weight) of Artificial Analysis Intelligence Index v5; high remaining
+  headroom.
+caveats:
+- Check whether a reported score allowed web search/code tools or was closed-book — tool access changes
+  HLE scores drastically.
+pair_with:
+- frontier-math
+- critpt-v2
+- aa-omniscience
+replaces_legacy:
+- mmlu
+last_reviewed: '2026-12-19'

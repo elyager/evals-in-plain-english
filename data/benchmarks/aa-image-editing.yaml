@@ -1,0 +1,38 @@
+id: aa-image-editing
+name: AA-Image-Editing Arena
+aliases:
+- Artificial Analysis Image Edit
+current_version: Live
+phase: 2
+category_ids:
+- media-image
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Tests how accurately a model modifies an existing image from text instructions without ruining
+    the rest of the picture.
+  how_it_works: Two anonymous models receive the same source image and edit instruction (e.g., change
+    lighting, swap an object, fix text); humans blindly vote on which edit looks cleanest and preserves
+    untouched regions.
+  high_score_means: Surgical, controllable edits that preserve identity, lighting, and background consistency.
+  does_not_measure: From-scratch text-to-image generation or video motion consistency.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic arena; directly distinguishes true editing models from text-to-image generators
+  that regenerate everything.
+caveats:
+- Always test multi-turn sequential edits on your own brand assets to check identity drift.
+pair_with:
+- aa-image-t2i
+- arena-image-gen
+replaces_legacy: []
+last_reviewed: '2026-12-19'

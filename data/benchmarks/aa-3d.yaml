@@ -1,0 +1,38 @@
+id: aa-3d
+name: AA-3D (Artificial Analysis 3D)
+aliases:
+- Artificial Analysis 3D Arena
+current_version: Live
+phase: 1
+category_ids:
+- web-and-3d-code
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Grades how well an AI builds interactive 3D scenes (like Three.js environments) from text
+    briefs.
+  how_it_works: Models act as coding agents to produce rendered interactive 3D scenes from structured
+    prompts, ranked via blind pairwise Elo voting.
+  high_score_means: Coherent 3D object proportions, working camera orbit/controls, lighting quality, and
+    reliable WebGL/Three.js code.
+  does_not_measure: Static 2D graphic design or general backend engineering.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Standardized by Artificial Analysis so you can compare 3D quality directly against API
+  cost and speed.
+caveats:
+- Tests code-generated 3D scenes (Three.js), not native neural 3D mesh generators.
+pair_with:
+- designarena-3d-gamedev
+- spatial-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

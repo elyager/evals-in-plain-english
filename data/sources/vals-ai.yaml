@@ -1,0 +1,17 @@
+id: vals-ai
+name: Vals AI
+url: https://www.vals.ai/
+tier: tier_1_hub
+modalities:
+- llm
+- agents
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Application-specific enterprise leaderboards covering Finance, Legal, Healthcare, and SWE.
+strengths:
+- Focuses on real enterprise and production workflows rather than academic trivia.
+- High signal for finance, legal, compliance, and multi-step business agents.
+caveats:
+- Narrower general-purpose coverage than broad hubs like Artificial Analysis or Arena.

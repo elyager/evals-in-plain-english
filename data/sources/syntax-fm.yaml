@@ -1,0 +1,21 @@
+id: syntax-fm
+name: Syntax (SyntaxBench)
+url: https://bench.syntax.fm
+secondary_urls:
+- label: Methodology Video
+  url: https://www.youtube.com/watch?v=tnjCqKhIvbM
+tier: tier_2_specialist
+modalities:
+- llm
+- agents
+- vision
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: 27 practical web dev, CLI, CSS animation, bug fix, and DaVinci Resolve tasks with >1,000 runs.
+strengths:
+- Combines automated browser/CLI checks with blind human expert grading across multiple harnesses (Claude
+  Code, Codex, Pi).
+caveats:
+- Small task count (27 tasks) and now public, meaning its contamination half-life starts upon publication.

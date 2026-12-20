@@ -1,0 +1,18 @@
+id: academic-open-evals
+name: Academic & Open Community Benchmarks
+url: https://epoch.ai/benchmarks
+tier: tier_2_specialist
+modalities:
+- llm
+- agents
+- vision
+data_access:
+  type: github_json
+  endpoint: null
+  license: mixed_open
+  notes: Umbrella reference for classic academic benchmarks (GPQA Diamond, SpatialBench, WebArena, GAIA,
+    MMLU, HumanEval, GSM8K) tracked across Epoch AI and open papers.
+strengths:
+- Transparent academic methodologies and open datasets.
+caveats:
+- Public academic benchmarks face high contamination risk and shorter half-lives once widely cited.

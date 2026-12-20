@@ -1,0 +1,76 @@
+id: claude-sonnet-5-5
+display_name: Claude Sonnet 5.5
+provider: Anthropic
+release_date: '2026-09-28'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: false
+    license: proprietary
+    params_total_b: null
+    params_active_b: null
+    local_hardware_tier: cloud_only
+  cost:
+    input_per_1m_usd: 2.0
+    output_per_1m_usd: 10.0
+    cached_input_per_1m_usd: 0.1
+    cost_per_task_tier: low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: 1000000
+    reliable_recall_tier: high
+    notes: 1M context with $0.10/M cached input — very economical for iterative codebase sessions.
+  reliability_and_hallucination:
+    hallucination_tier: low
+    consistency_notes: Strong agentic reliability; SyntaxBench showed output quality varies noticeably
+      by harness (Claude Code medium beat Pi high).
+scores:
+- benchmark_id: terminal-bench
+  value: 63.9
+  unit: percent_pass
+  source_tier: tier_2_specialist
+  source_id: terminal-bench-org
+  effort_setting: high
+  harness: Claude Code
+  recorded_at: '2026-12-18'
+  notes: Terminal-Bench 4.1 (63.9%) and 70.6% on Terminal-Bench 4.0 — punching far above its $2/$10 price.
+- benchmark_id: syntax-bench
+  value: 84.0
+  unit: rubric_score
+  source_tier: tier_2_specialist
+  source_id: syntax-fm
+  effort_setting: medium
+  harness: Claude Code
+  recorded_at: '2026-12-18'
+  notes: Tied Opus 5.5 overall on SyntaxBench; earned 5/5 on blind web design with Claude Code medium.
+use_case_placement:
+  excels_at:
+  - use_case_id: interactive-pair-programming
+    tier: best_in_class
+    rationale: Fast, $2/$10 pricing ($0.10 cached) with near-Opus coding & diff accuracy.
+  - use_case_id: multi-file-repo-coding
+    tier: strong_value
+    rationale: Half the price of Opus 5.5 while matching it on many routine agentic coding tasks.
+  - use_case_id: terminal-cli-devops
+    tier: strong_value
+    rationale: 63.9% on Terminal-Bench 4.1 at a fraction of flagship cost.
+  - use_case_id: frontend-web-ui-design
+    tier: strong_value
+    rationale: Strong blind web design performance when paired with a good harness.
+  - use_case_id: business-tool-calling-agents
+    tier: strong_value
+    rationale: Fast latency + low cost + high agentic reliability for production tool loops.
+  - use_case_id: browser-automation-workflows
+    tier: strong_value
+    rationale: Fast step latency keeps multi-step browser automation responsive and affordable.
+  weak_or_avoid_for:
+  - use_case_id: hard-math-scientific-research
+    rationale: Step up to GPT-6.3 Astra or Claude Fable 5.2 for frontier research math/science.
+  - use_case_id: private-local-self-hosted
+    rationale: Proprietary cloud-only model.
+  summary_verdict: Best-value proprietary workhorse for interactive pair programming, fast UI iteration,
+    and high-volume production tool-calling agents.

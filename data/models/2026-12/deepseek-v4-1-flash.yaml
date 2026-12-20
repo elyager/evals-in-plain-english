@@ -1,0 +1,53 @@
+id: deepseek-v4-1-flash
+display_name: DeepSeek-V4.1 Flash
+provider: DeepSeek
+release_date: '2026-12-14'
+intake_date: '2026-12-19'
+verification_status: independently_verified
+practical_profile:
+  open_weights:
+    available: true
+    license: mit
+    params_total_b: 552.0
+    params_active_b: 16.0
+    local_hardware_tier: multi_gpu
+  cost:
+    input_per_1m_usd: 0.22
+    output_per_1m_usd: 0.9
+    cached_input_per_1m_usd: 0.005
+    cost_per_task_tier: ultra_low
+  speed:
+    tokens_per_sec: null
+    ttft_seconds: null
+    reasoning_wait_profile: fast
+  effective_context:
+    advertised_tokens: 1048576
+    reliable_recall_tier: high
+    notes: 1M context + massive 384k max output; ultra-cheap ~$0.003–$0.006/M cache hits.
+  reliability_and_hallucination:
+    hallucination_tier: medium
+    consistency_notes: MIT-licensed sparse MoE (~8B in / 16B out active) dominating Intelligence-vs-Price
+      Pareto frontiers.
+scores: []
+use_case_placement:
+  excels_at:
+  - use_case_id: private-local-self-hosted
+    tier: best_in_class
+    rationale: Clean MIT license with tiny 16B active output footprint for high-throughput VPC hosting.
+  - use_case_id: interactive-pair-programming
+    tier: strong_value
+    rationale: Ultra-low cost (~$0.22/$0.90 per 1M, ~$0.005 cached) and fast throughput.
+  - use_case_id: terminal-cli-devops
+    tier: strong_value
+    rationale: Strong agentic shell performance at ~15x–30x lower API cost than flagships.
+  - use_case_id: business-tool-calling-agents
+    tier: strong_value
+    rationale: Ideal for high-volume production tool pipelines where API cost dominates.
+  - use_case_id: massive-context-codebase-doc-chat
+    tier: strong_value
+    rationale: 1M context + 384k output + sub-cent cache hits make repeated huge-context turns dirt cheap.
+  weak_or_avoid_for:
+  - use_case_id: high-stakes-factual-qa
+    rationale: For zero-tolerance factual tasks, verify against AA-Omniscience leaders like GPT-6.3 Astra.
+  summary_verdict: Unbeatable MIT-licensed Pareto cost/efficiency champion — 1M context, 384k output,
+    and sub-cent caching for high-volume coding and agentic pipelines.

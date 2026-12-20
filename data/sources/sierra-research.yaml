@@ -1,0 +1,18 @@
+id: sierra-research
+name: Sierra Research (TAU-bench)
+url: https://taubench.com/
+secondary_urls:
+- label: tau2-bench GitHub
+  url: https://github.com/sierra-research/tau2-bench
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: github_json
+  endpoint: https://github.com/sierra-research/tau2-bench
+  license: mit
+  notes: Open benchmark measuring multi-turn tool use, database state changes, and pass^k consistency.
+strengths:
+- Uniquely measures pass^k reliability (must succeed repeatedly across trials, not just get lucky once).
+caveats:
+- Uses simulated user agents, which can introduce minor simulation variance.

@@ -1,0 +1,38 @@
+id: aa-stt
+name: AA-STT (Speech-to-Text Leaderboard)
+aliases:
+- Artificial Analysis Speech-to-Text
+current_version: Live
+phase: 2
+category_ids:
+- media-audio-voice
+source_id: artificial-analysis
+tracked_by_hubs:
+- artificial-analysis
+official_url: https://artificialanalysis.ai/
+repo_url: null
+plain_english:
+  one_liner: Measures speech transcription accuracy (Word Error Rate), streaming support, speed, and cost
+    per audio hour.
+  how_it_works: Evaluates transcription models across standardized multi-speaker, noisy, and accented
+    audio datasets using objective Word Error Rate (lower is better) plus throughput and streaming latency.
+  high_score_means: Accurate transcripts with fewer garbled technical terms, names, or accented phrases
+    at fast real-time factors.
+  does_not_measure: Voice synthesis naturalness or conversational intelligence.
+quality_signals:
+  status: active
+  grading_method: exact_match
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: error_rate
+  higher_is_better: false
+half_life_notes: Objective WER metric; remember lower WER is better.
+caveats:
+- Check multilingual WER and real-time streaming latency separately if you transcribe non-English or live
+  calls.
+pair_with:
+- aa-voice-agents
+- aa-tts
+replaces_legacy: []
+last_reviewed: '2026-12-19'

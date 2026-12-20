@@ -1,0 +1,31 @@
+id: interactive-pair-programming
+name: Interactive Pair-Programming & Fast Code Edits
+phase: 1
+category_ids:
+- coding
+user_intent_examples:
+- Explain a stack trace and apply a clean inline edit inside my editor
+- Write unit tests and small helper functions interactively at high speed
+- Review a pull request diff and suggest concise improvements
+benchmarks:
+  primary:
+  - benchmark_id: aider-polyglot
+    why: Directly measures clean diff application and multi-language editing accuracy.
+  - benchmark_id: arena-coding
+    why: Captures real developer preference for clear explanations and idiomatic code.
+  secondary:
+  - benchmark_id: livecodebench
+    why: Sanity-checks raw algorithmic correctness on contamination-free problems.
+  ignore:
+  - benchmark_id: humaneval
+    why: Saturated single-function trivia with no diff-editing or chat ergonomics signal.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: high
+  speed_and_latency: critical
+  open_weights_availability: low
+  effective_context: medium
+selection_rules_plain_english:
+- Weight Time-to-First-Token (TTFT) and tokens/sec heavily — a 60-second thinking delay ruins interactive
+  flow.
+- Pick a model with high Aider Polyglot edit accuracy so your IDE doesn't fight broken diffs.

@@ -1,0 +1,29 @@
+id: arena-ai
+name: Arena AI (formerly LMArena)
+url: https://arena.ai/
+secondary_urls:
+- label: Leaderboard
+  url: https://arena.ai/leaderboard
+- label: Pre-release Testing Policy
+  url: https://arena.ai/blog/policy/
+tier: tier_1_hub
+modalities:
+- llm
+- agents
+- vision
+- image
+- video
+- 3d
+data_access:
+  type: manual_only
+  endpoint: null
+  license: website_only
+  notes: Dynamic crowdsourced Elo leaderboards across Text, Coding, WebDev, Image-to-WebDev, Vision, Search,
+    Creative Writing, Agents, and 3D.
+strengths:
+- Dynamic real-world user prompts cannot be statically memorized like frozen test sets.
+- Captures subjective UX, clarity, and visual/WebDev taste that deterministic scripts miss.
+caveats:
+- Voters can exhibit style bias (favoring verbose, nicely formatted, or sycophantic responses).
+- Historically affected by private pre-release variant testing (The Leaderboard Illusion); policy tightened
+  so scores must match shipped models.

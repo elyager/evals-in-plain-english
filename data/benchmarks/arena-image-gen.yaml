@@ -1,0 +1,37 @@
+id: arena-image-gen
+name: Arena Image Gen & Edit
+aliases:
+- LMArena Image
+- Arena Single/Multi Image Edit
+current_version: Live
+phase: 2
+category_ids:
+- media-image
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Large-scale crowdsourced blind Elo leaderboards covering text-to-image, single-image edits,
+    and multi-image compositing.
+  how_it_works: Real users submit diverse creative prompts or source images and blindly pick between two
+    anonymous outputs across separate T2I and Single/Multi Image Edit tracks.
+  high_score_means: Broad real-world visual appeal and strong multi-image reference blending.
+  does_not_measure: Deterministic pixel-level layout constraints or API generation cost.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Live user prompt stream resists static saturation.
+caveats:
+- Pair with Artificial Analysis image leaderboards to factor in per-image cost and generation speed.
+pair_with:
+- aa-image-t2i
+- aa-image-editing
+replaces_legacy: []
+last_reviewed: '2026-12-19'

@@ -1,0 +1,17 @@
+id: aider
+name: Aider Leaderboards
+url: https://aider.chat/docs/leaderboards/
+tier: tier_2_specialist
+modalities:
+- llm
+- agents
+data_access:
+  type: github_json
+  endpoint: https://aider.chat/docs/leaderboards/
+  license: apache_2
+  notes: Open YAML/JSON leaderboard data for Aider Polyglot coding & diff-editing benchmarks.
+strengths:
+- Tests real code-editing diff formatting and multi-language accuracy across 6 languages alongside API
+  cost.
+caveats:
+- Exercises smaller Exercism-style tasks rather than massive multi-service codebases.

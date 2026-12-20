@@ -1,0 +1,37 @@
+id: arena-search
+name: Arena Search
+aliases:
+- Search Arena
+current_version: Live
+phase: 1
+category_ids:
+- search-and-factuality
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Blind human preference arena for web-connected AI models answering live research and current-events
+    questions.
+  how_it_works: Users ask real-time web questions and blindly compare two search-grounded responses side-by-side
+    on citation usefulness, synthesis clarity, and freshness.
+  high_score_means: Great end-user search synthesis — well-cited, readable, up-to-date answers.
+  does_not_measure: Offline reasoning or autonomous coding.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: high
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Live user queries keep it continuously fresh.
+caveats:
+- Tests the combined model + search engine pipeline, not the raw model alone.
+- Voters may not click every citation to catch subtle hallucinations — pair with AA-Omniscience.
+pair_with:
+- browsecomp
+- aa-omniscience
+replaces_legacy: []
+last_reviewed: '2026-12-19'

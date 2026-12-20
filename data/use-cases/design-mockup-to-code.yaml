@@ -1,0 +1,30 @@
+id: design-mockup-to-code
+name: Design Mockup / Screenshot to Working UI Code
+phase: 1
+category_ids:
+- web-and-3d-code
+- vision-understanding
+user_intent_examples:
+- Convert a Figma export or PNG screenshot into faithful responsive HTML/CSS/React
+- Reproduce an existing UI component's spacing, colors, and typography from a screenshot
+benchmarks:
+  primary:
+  - benchmark_id: arena-image-to-webdev
+    why: Directly tests turning UI screenshots and mockups into working rendered code.
+  - benchmark_id: mmmu-pro
+    why: Confirms the model genuinely reads fine visual details instead of guessing.
+  secondary:
+  - benchmark_id: designarena-web-ui
+    why: Checks general frontend coding quality and visual taste.
+  ignore:
+  - benchmark_id: mmmu-original
+    why: Allows text-only shortcuts that hide weak visual fidelity.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: medium
+  speed_and_latency: high
+  open_weights_availability: low
+  effective_context: low
+selection_rules_plain_english:
+- Require both strong multimodal vision (MMMU-Pro) AND strong frontend output (Image-to-WebDev).
+- Fast iteration speed helps when doing 2–3 visual polish passes against the reference screenshot.

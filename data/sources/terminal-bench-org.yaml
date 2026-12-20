@@ -1,0 +1,19 @@
+id: terminal-bench-org
+name: Terminal-Bench (Stanford & Laude Institute)
+url: https://www.tbench.ai/
+secondary_urls:
+- label: Harbor GitHub Repo
+  url: https://github.com/harbor-framework/terminal-bench
+tier: tier_2_specialist
+modalities:
+- agents
+data_access:
+  type: github_json
+  endpoint: https://github.com/harbor-framework/terminal-bench
+  license: apache_2
+  notes: Open benchmark framework maintained by Stanford, Laude Institute, and Harbor contributors.
+strengths:
+- Containerized real shell execution verified by hidden system-state checks.
+- Exposes multi-step debugging, environment setup, and tool-call reliability failures.
+caveats:
+- Scores are sensitive to the agent harness, retry limits, and timeout settings.

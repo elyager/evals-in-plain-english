@@ -1,0 +1,40 @@
+id: maxxbench
+name: MaxxBench
+aliases:
+- unLAP MaxxBench
+current_version: '1.0'
+phase: 1
+category_ids:
+- coding
+source_id: unlap
+tracked_by_hubs: []
+official_url: https://unlap.ai/maxxbench/research/why-maxxbench/
+repo_url: null
+plain_english:
+  one_liner: Catches 'benchmaxxing' by tweaking public coding tasks (like file names and details) to see
+    if a model actually understands or just memorized the test.
+  how_it_works: Takes tasks from DeepSWE and applies controlled perturbations — renaming files or adjusting
+    problem details — then measures how sharply each model's score drops compared to the original.
+  high_score_means: Genuine coding generalization rather than brittle overfitting to public benchmark
+    patterns.
+  does_not_measure: Breadth across non-coding domains like writing, vision, or web search.
+quality_signals:
+  status: active
+  grading_method: execution
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: percent_pass
+  higher_is_better: true
+half_life_notes: Specifically designed to counteract the ~2-month saturation half-life seen on public
+  DeepSWE.
+caveats:
+- Narrow diagnostic focused on coding overfitting; use it as a bullshit detector alongside broader engineering
+  evals.
+pair_with:
+- frontiercode-2
+- swe-bench-pro
+replaces_legacy:
+- deepswe
+- swe-bench-verified
+last_reviewed: '2026-12-19'

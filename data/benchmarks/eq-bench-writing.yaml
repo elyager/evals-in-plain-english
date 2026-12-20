@@ -1,0 +1,38 @@
+id: eq-bench-writing
+name: EQ-Bench (Creative Writing v3 & EQ)
+aliases:
+- EQ-Bench
+- Creative Writing v3
+current_version: '3.0'
+phase: 1
+category_ids:
+- writing-and-eq
+source_id: eq-bench
+tracked_by_hubs: []
+official_url: https://eqbench.com/
+repo_url: null
+plain_english:
+  one_liner: Measures creative writing craft, prose naturalness, and emotional/social intelligence — spotting
+    robotic 'AI-slop' writing immediately.
+  how_it_works: Evaluates models on multi-scene creative writing prompts and psychological/social subtext
+    scenarios using standardized rubrics and bias-adjusted judging.
+  high_score_means: Natural voice, strong pacing, less cliché-ridden prose, and nuanced reading of human
+    tone and subtext.
+  does_not_measure: Software engineering, math, factual accuracy, or tool calling.
+quality_signals:
+  status: active
+  grading_method: llm_judge
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Versioned (v3) with anti-cliché and judge-bias controls.
+caveats:
+- Uses LLM judges (with self-preference adjustments); always pair with human-voted Arena Creative Writing
+  and your own taste test.
+pair_with:
+- arena-creative-writing
+- livebench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

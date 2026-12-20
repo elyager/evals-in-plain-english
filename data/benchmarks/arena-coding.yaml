@@ -1,0 +1,39 @@
+id: arena-coding
+name: Arena Coding
+aliases:
+- LMArena Coding
+current_version: Live
+phase: 1
+category_ids:
+- coding
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Crowdsourced blind A/B vote on which model developers actually prefer for everyday coding
+    prompts.
+  how_it_works: Real developers submit coding prompts, see two anonymous side-by-side responses, and vote
+    on the better answer; ratings are aggregated with a Bradley-Terry Elo model.
+  high_score_means: Helpful explanations, clean idiomatic snippets, and strong interactive chat ergonomics
+    when debugging with a human.
+  does_not_measure: Autonomous multi-hour repo fixes where no human is steering turn by turn.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic user prompts never go stale, making Arena resistant to static test-set memorization.
+caveats:
+- Human voters can reward confident formatting and long explanations even when subtle bugs hide in the
+  code.
+- Always pair with execution-verified tests like FrontierCode 2.0 or Terminal-Bench.
+pair_with:
+- frontiercode-2
+- aider-polyglot
+replaces_legacy: []
+last_reviewed: '2026-12-19'

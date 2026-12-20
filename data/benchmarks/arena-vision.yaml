@@ -1,0 +1,36 @@
+id: arena-vision
+name: Arena Vision
+aliases:
+- LMArena Vision
+current_version: Live
+phase: 1
+category_ids:
+- vision-understanding
+source_id: arena-ai
+tracked_by_hubs:
+- arena-ai
+official_url: https://arena.ai/leaderboard
+repo_url: null
+plain_english:
+  one_liner: Blind human preference arena for everyday image-plus-text prompts (photos, screenshots, charts,
+    memes, OCR).
+  how_it_works: Users upload real images with open-ended questions and blindly vote on which anonymous
+    multimodal model gives the most helpful, accurate response.
+  high_score_means: Practical everyday visual helpfulness across messy real-world photos and screenshots.
+  does_not_measure: Structured multi-page PDF table extraction or GUI clicking.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: low
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic user image uploads prevent static memorization.
+caveats:
+- Like all human arenas, can reward confident tone; pair with objective MMMU-Pro and GDP.pdf.
+pair_with:
+- mmmu-pro
+- gdp-pdf
+replaces_legacy: []
+last_reviewed: '2026-12-19'

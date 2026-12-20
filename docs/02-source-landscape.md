@@ -35,14 +35,14 @@ To avoid treating vendor marketing slides the same as independent evaluations, e
 - **What they do:** Nonprofit research institute tracking frontier AI progress, compute trends, and standardized independent runs via the **Epoch Capabilities Index (ECI)**.
 - **Key benchmarks tracked / run:** `FrontierMath` (Tiers 1–3, Tier 4, open research problems), `GPQA Diamond`, `ARC-AGI-1` / `ARC-AGI-2`, software engineering benchmarks (`SWE-bench Verified`, `FrontierSWE`, `MirrorCode`, `Aider Polyglot`), and agentic/automation tasks.
 - **Programmatic access:** Open data under **CC-BY license** — direct CSV downloads (e.g., `https://epoch.ai/data/all_ai_models.csv` and benchmark CSVs) plus the official `epochai` Python client (`pip install epochai`). Clearly distinguishes Epoch's own *internal runs* from *external reported runs*.
-- **Key caveat:** Focused heavily on frontier scientific, mathematical, and macro-capability progress rather than everyday UX, tone, or frontend aesthetics.
+- **Key caveat:** Focused heavily on frontier scientific, mathematical, and macro-capability progress rather than everyday UX, tone, or frontend aesthetics. Also watch for funding/early-access disclosures (e.g., [Epoch's OpenAI/FrontierMath disclosure](https://epoch.ai/blog/openai-and-frontiermath)).
 
 ### Arena AI / LMArena (`arena.ai`)
-- **URL:** https://arena.ai/ (formerly LMSYS Chatbot Arena)
+- **URL:** https://arena.ai/ | **Leaderboard:** https://arena.ai/leaderboard (formerly LMSYS Chatbot Arena)
 - **What they do:** The largest crowdsourced, blind A/B pairwise human preference arena using Bradley-Terry / Elo ratings.
 - **Phase 1 categories:** Text/Chat (overall + hard prompts + multi-turn), Coding, **WebDev Arena** (live-rendered frontend/full-stack apps), **Image-to-WebDev** (mockup screenshot → working code), Vision/Multimodal, Search, Creative Writing, Agent Arena, and **3D Generations**.
 - **Phase 2 categories:** Text-to-Image, Image Editing, Text-to-Video, Image-to-Video, Video Editing.
-- **Key caveat:** Crowdsourced human voters can be swayed by formatting polish, verbosity, sycophancy, and visual flair ("style bias") — Arena controls for style in some views, but Elo scores should always be paired with objective, execution-verified benchmarks.
+- **Key caveat:** Crowdsourced human voters can be swayed by formatting polish, verbosity, sycophancy, and visual flair ("style bias"). Historically, labs also tested private chat-tuned variants before launch (see [*The Leaderboard Illusion*](https://arxiv.org/abs/2504.20879)); Arena updated its [pre-release policy](https://arena.ai/blog/policy/) so leaderboard scores must match shipped models, but Elo scores should still be paired with objective, execution-verified benchmarks.
 
 ### LiveBench (`livebench.ai`)
 - **URL:** https://livebench.ai/
@@ -62,6 +62,12 @@ To avoid treating vendor marketing slides the same as independent evaluations, e
 - **Focus areas:** Software engineering (`SWE-bench` variants), Finance Agents, Legal/Compliance, Healthcare, and multi-step enterprise tool use.
 - **Key caveat:** Narrower domain coverage than general hubs, but exceptionally high signal if your use case is finance, legal, or enterprise knowledge work.
 
+### Slopalytics (`slopalytics.com`) *(Companion Analytics & Telemetry)*
+- **URL:** https://slopalytics.com/
+- **What they do:** Interactive analytics and Pareto-frontier visualization dashboard (by Theo / T3) layered on top of **Artificial Analysis** benchmark data alongside real-world developer usage telemetry (e.g., T3 Code and coding harnesses).
+- **Focus areas:** Intelligence vs. cost-per-task and time-per-task Pareto frontiers (linear & log scales), output token distributions, coding-specific filters, and head-to-head model/harness comparisons.
+- **Key caveat:** Primarily a visualization and developer-telemetry layer rather than an independent benchmark runner — use it to spot cost/speed Pareto trade-offs and real-world coding adoption, not as an independent second vote on Artificial Analysis scores.
+
 ---
 
 ## 3. Tier 2 — Domain-Specific Gold-Standard Benchmarks
@@ -69,7 +75,9 @@ To avoid treating vendor marketing slides the same as independent evaluations, e
 | Domain | Benchmark / Platform | Official URL | What Makes It Authoritative |
 | :--- | :--- | :--- | :--- |
 | **Terminal & CLI** | **Terminal-Bench** (Stanford & Laude Institute / Harbor) | https://www.tbench.ai/ | Containerized shell environments graded by hidden system-state tests; exposes tool-call and debugging failures. Includes *Terminal-Bench-Science*. |
-| **Software Engineering** | **SWE-bench** (Verified / Pro / Multilingual) | https://www.swebench.com/ | Real GitHub issues in real repositories; graded by passing unit test suites. Gold standard for repo-level coding agents. |
+| **Software Engineering** | **SWE-bench** (Pro / Multilingual; *Verified* retiring) | https://www.swebench.com/ | Real GitHub issues in real repositories graded by unit test suites. **Caveat:** OpenAI [stopped evaluating SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) in Feb 2026 citing public GitHub contamination and ~60% flawed/unclear tests in an audit of hard failures — prefer newer/private variants (`FrontierCode 2.0`, `SWE-bench Pro`). |
+| **Long-Horizon SWE & Anti-Benchmaxxing** | **DeepSWE** (Datacurve) & **MaxxBench** (unLAP) | https://deepswe.datacurve.ai \| https://unlap.ai/maxxbench/research/why-maxxbench/ | DeepSWE introduced 113 fresh multi-file tasks (May 2026) but rapidly saturated after going public; **MaxxBench** perturbs DeepSWE tasks (changing filenames/details) specifically to expose **benchmaxxing** and overfitting. |
+| **Blind Web / CLI / Creative Dev** | **SyntaxBench** (Syntax) | https://bench.syntax.fm | 27 real-world developer & media tasks (web design, CLI tools, CSS motion explainers, bug fixes, DaVinci Resolve video editing) combining deterministic checks with blind human "vibe" grading across multiple harnesses (Claude Code, Codex, Pi). |
 | **Code Editing** | **Aider Polyglot** | https://aider.chat/docs/leaderboards/ | Tests multi-language code editing and diff application reliability across 6 languages — directly reflects IDE/CLI pair-programming friction. |
 | **Algorithmic Coding** | **LiveCodeBench** | https://livecodebench.github.io/ | Continuously updated competitive programming tasks stamped by release date to eliminate training-data contamination. |
 | **Web Dev, UI & 3D Code** | **DesignArena** (Intelligence) | https://www.designarena.ai/ | Blind human-preference Elo arena specifically for websites, UI components, single-file HTML apps, data viz, interactive games, and **Three.js / WebGL 3D**. |
@@ -106,3 +114,4 @@ Every benchmark cataloged in Phase 1 gets rated against five quality signals so 
 3. **Harness & Scaffolding Sensitivity (`high` / `medium` / `low`):** How much of the score comes from the underlying model vs. the agent scaffold, retry loop, or prompt engineering around it?
 4. **Saturation Status (`active` / `approaching_ceiling` / `saturated` / `retired`):** Is there still meaningful headroom separating frontier models, or are top models bunched above 90%?
 5. **Real-World Predictive Power (`high` / `medium` / `low`):** How closely do the benchmark tasks mirror what builders actually ship in production?
+6. **Half-Life & Freshness:** Public benchmarks degrade far faster than they used to (ImageNet lasted ~7 years; SWE-bench Verified ~18 months; DeepSWE ~2 months). Always note publish/last-refresh date and whether perturbation checks (like *MaxxBench*) detect overfitting.

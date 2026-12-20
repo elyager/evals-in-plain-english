@@ -1,0 +1,37 @@
+id: designarena-3d-gamedev
+name: DesignArena (3D & Game Dev)
+aliases:
+- DesignArena 3D
+- DesignArena Games
+current_version: Live
+phase: 1
+category_ids:
+- web-and-3d-code
+source_id: designarena
+tracked_by_hubs: []
+official_url: https://www.designarena.ai/
+repo_url: null
+plain_english:
+  one_liner: Tests which models can actually code playable browser games and visually compelling 3D/WebGL/Three.js
+    scenes.
+  how_it_works: Models generate functional single-file HTML/JS/Three.js 3D experiences or mini-games that
+    render live in the browser, where humans blindly play/inspect them and vote head-to-head.
+  high_score_means: Strong 3D spatial geometry code, camera/lighting intuition, smooth physics/controls,
+    and far fewer blank-canvas Three.js errors.
+  does_not_measure: Native 3D mesh/model file generation (like .glb generators) or backend systems programming.
+quality_signals:
+  status: active
+  grading_method: human_elo
+  contamination_risk: low
+  scaffolding_sensitivity: medium
+  real_world_signal: high
+  score_unit: elo
+  higher_is_better: true
+half_life_notes: Dynamic visual arena; one of the best direct signals for code-generated 3D.
+caveats:
+- Votes reward first-impression visual flair; test complex interactive physics yourself.
+pair_with:
+- aa-3d
+- spatial-bench
+replaces_legacy: []
+last_reviewed: '2026-12-19'

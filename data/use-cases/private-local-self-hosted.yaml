@@ -1,0 +1,38 @@
+id: private-local-self-hosted
+name: Private, Local & Self-Hosted Workflows (Data Stays On-Prem)
+phase: 1
+category_ids:
+- coding
+- knowledge-work
+- tool-use-and-reliability
+user_intent_examples:
+- Run a coding or document assistant locally on a Mac Studio / GPU server with zero cloud data egress
+- Self-host an Apache-2.0/MIT open-weights model inside a private VPC for sensitive customer data
+benchmarks:
+  primary:
+  - benchmark_id: maxxbench
+    why: Crucial filter for smaller open-weight models — catches '27B = flagship' benchmaxxing claims
+      that collapse in real use.
+  - benchmark_id: livebench
+    why: Objective, contamination-resistant check of true open-weight generalization.
+  secondary:
+  - benchmark_id: aider-polyglot
+    why: Tests practical local coding/editing quality.
+  - benchmark_id: tau-bench
+    why: Verifies local tool calling doesn't fall apart across multi-turn workflows.
+  ignore:
+  - benchmark_id: mmlu
+    why: Small open models heavily overfit MMLU while failing real tasks.
+  - benchmark_id: humaneval
+    why: Easily saturated by small models without indicating real local coding reliability.
+practical_priorities:
+  reliability_and_hallucination: high
+  cost_per_task: high
+  speed_and_latency: high
+  open_weights_availability: critical
+  effective_context: high
+selection_rules_plain_english:
+- First filter by license (Apache 2.0 / MIT vs. custom) and hardware tier (active MoE params + VRAM/RAM
+  at 4-bit/8-bit quant).
+- Be extra skeptical of small models claiming frontier parity — check MaxxBench, Artificial Analysis open-weights
+  gap, and test on your own 10-minute real tasks.
